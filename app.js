@@ -206,6 +206,7 @@ function searchGroups(){
   (S.abbr.get(qn) || []).forEach(x => { if (!qv.includes(x)) qv.push(x); });
   const qg = new Set();
   qv.forEach(v => grams(v).forEach(x => qg.add(x)));
+  const qtoks = qn.split(' ').filter(t => t.length >= 3);
   const hits = [], loose = [];
   for (let i=0;i<pool.length;i++){
     const g = pool[i];
@@ -234,7 +235,9 @@ function searchGroups(){
     if (!s){
       let d = Math.max(dice(qg, g.nameGrams), dice(qg, g.grams)*0.5);
       for (const st of g.arGrams) { const dd = dice(qg, st); if (dd > d) d = dd; }
-      if (d >= 0.26) s = 55*d;
+      const e = d >= 0.12 ? typoSim(qtoks, g) : 0;
+      if (e >= 0.75) s = 50 + 40*e + Math.min(g.nLabs, 10);
+      else if (d >= 0.26) s = 55*Math.max(d, e);
       else if (d >= 0.12) { loose.push({g, score:d}); continue; }
     }
     if (s > 0) hits.push({g, score:s});
@@ -248,6 +251,38 @@ function searchGroups(){
     return {list: loose.slice(0,6), fuzzy:true};
   }
   return {list: hits, fuzzy:false};
+}
+
+/* typo similarity: each query word vs the closest word of the test's names (edit distance with swaps) */
+function osa(a, b){
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 3) return 99;
+  let p2 = null, p1 = Array.from({length:n+1}, (_, j) => j);
+  for (let i = 1; i <= m; i++){
+    const c = [i];
+    for (let j = 1; j <= n; j++){
+      let v = Math.min(p1[j] + 1, c[j-1] + 1, p1[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if (p2 && i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) v = Math.min(v, p2[j-2] + 1);
+      c.push(v);
+    }
+    p2 = p1; p1 = c;
+  }
+  return p1[n];
+}
+function typoSim(qtoks, g){
+  if (!qtoks.length) return 0;
+  if (!g.fw) g.fw = [...new Set((g.enSearch + ' ' + g.arSearch).split(' ').filter(w => w.length >= 3))];
+  let tot = 0;
+  for (const q of qtoks){
+    let best = 0;
+    for (const w of g.fw){
+      if (Math.abs(w.length - q.length) > 3) continue;
+      const sim = 1 - osa(q, w) / Math.max(q.length, w.length);
+      if (sim > best) best = sim;
+    }
+    tot += best;
+  }
+  return tot / qtoks.length;
 }
 
 /* ---------- render ---------- */
@@ -269,19 +304,24 @@ function render(){
   }
   labinfo.hidden = true;
 
+  if (!S.q.trim() && !S.lab){
+    S.lastList = [];
+    $('status').hidden = true; $('near').hidden = true; $('more').hidden = true;
+    $('results').innerHTML = `<div class="empty">اكتب اسم التحليل أو الاختصار أو الكود عشان يظهر لك كل المعامل اللي بتعمله.<br>أو اختار معمل من فوق عشان تشوف قايمته.</div>`;
+    return;
+  }
   const {list, fuzzy} = searchGroups();
   S.lastList = list;
   const total = list.length;
   const page = list.slice(0, S.shown || S.page);
   const st = $('status');
   st.hidden = false;
-  st.textContent = fuzzy
+  st.textContent = (fuzzy && total)
     ? 'لا نتائج مطابقة. أقرب ما وجدناه:'
     : (total === 0 ? 'لا نتائج.' : `${fmt(total)} تحليل${activeLab ? ' في ' + activeLab.name_ar : (S.lab === '__orange' ? ' في قائمة أورنج' : '')}`);
-  $('near').hidden = !fuzzy;
+  $('near').hidden = true;
   $('results').innerHTML = page.map(x => card(x.g)).join('') ||
-    (fuzzy ? '' : '<div class="empty">جرّب كلمة أقصر، أو جزء من الاسم بالعربي أو الإنجليزي.</div>');
-  if (fuzzy) $('nearlist').innerHTML = '';
+    '<div class="empty">جرّب كلمة أقصر، أو جزء من الاسم بالعربي أو الإنجليزي.</div>';
   $('more').hidden = fuzzy || total <= page.length;
 }
 
@@ -322,7 +362,9 @@ const CONSUMER_LABS = new Set(['Generations Genetics', 'معمل مصر', 'Hassa
 function suggestPrice(g){
   if ((g.orange || []).some(e => e.price != null)) return null;
   let best = null;
+  const stopped = new Set(g.rows.filter(r => r.status === 'موقوف').map(r => r.lab));
   g.rows.forEach(r => {
+    if (stopped.has(r.lab)) return;
     if (r.price == null || typeof r.price !== 'number' || r.price <= 0) return;
     if (CONSUMER_LABS.has(r.lab) || r.status === 'موقوف') return;
     if (!best || r.price < best.price) best = r;
@@ -384,15 +426,11 @@ function card(g){
       labnote: (S.labNote||{})[best.lab]||''}, extra||{});
   };
   byLab.forEach((rs, lab) => {
+    // suspended test: one line, badge only, no price; an available priced row wins
     const priced = rs.filter(r => r.price != null).sort((a,b) => a.price - b.price);
-    const susp = rs.filter(r => r.status === 'موقوف' && r.price == null);
-    if (priced.length) {
-      const anySusp = rs.some(r => r.status === 'موقوف');
-      entries.push(mk(priced[0], rs, anySusp ? {status:'موقوف'} : {}));
-    } else if (!susp.length) {
-      entries.push(mk(rs[0], rs));
-    }
-    if (susp.length) entries.push(mk(susp[0], susp, {status:'موقوف', price:null, ed:''}));
+    if (rs.some(r => r.status === 'موقوف'))
+      entries.push(mk(rs.find(r => r.status === 'موقوف'), rs, {status:'موقوف', price:null, pmin:null, pmax:null, pnote:'', ed:''}));
+    else entries.push(mk(priced[0] || rs[0], rs));
   });
   entries.sort((a,b) => ((a.price==null)-(b.price==null)) || ((a.price||0)-(b.price||0)) || a.lab.localeCompare(b.lab));
 
