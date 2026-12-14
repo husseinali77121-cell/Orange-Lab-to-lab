@@ -317,8 +317,34 @@ function contactHtml(lab){
 }
 
 /* ---------- orange reference ---------- */
+/* suggested Orange price: cheapest partner lab-to-lab price x multiplier, rounded to 50 EGP */
+const CONSUMER_LABS = new Set(['Generations Genetics', 'معمل مصر', 'Hassan Health']);
+function suggestPrice(g){
+  if ((g.orange || []).some(e => e.price != null)) return null;
+  let best = null;
+  g.rows.forEach(r => {
+    if (r.price == null || typeof r.price !== 'number' || r.price <= 0) return;
+    if (CONSUMER_LABS.has(r.lab) || r.status === 'موقوف') return;
+    if (!best || r.price < best.price) best = r;
+  });
+  if (!best) return null;
+  const b = best.price, m = b < 500 ? 3 : (b <= 2000 ? 2.5 : 2);
+  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code};
+}
+function suggestBlock(g){
+  const sp = suggestPrice(g);
+  if (!sp) return '';
+  const det = [pair('على أساس', sp.lab + ' ' + fmt(sp.base) + ' ج.م × ' + sp.mult)];
+  if (sp.code) det.push(pair('كود', sp.code));
+  return `<div class="oref sugg"><div class="orow">
+      <div class="olabel">سعر مقترح لأورنج (بدون خصم)</div>
+      <div class="oprice">${fmt(sp.price)} ج.م</div>
+      <div class="det">${det.join('')}</div>
+    </div></div>`;
+}
+
 function orangeBlock(g){
-  if (!g.orange || !g.orange.length) return '';
+  if (!g.orange || !g.orange.length) return suggestBlock(g);
   const lines = g.orange.map(e => {
     const det = [];
     if (norm(e.name) !== g.nameN) det.push(`<span class="oname" dir="ltr">${esc(e.name)}</span>`);
@@ -331,7 +357,7 @@ function orangeBlock(g){
       ${det.length ? `<div class="det">${det.join('')}</div>` : ''}
     </div>`;
   }).join('');
-  return `<div class="oref">${lines}</div>`;
+  return `<div class="oref">${lines}</div>` + suggestBlock(g);
 }
 
 function pair(k, v){

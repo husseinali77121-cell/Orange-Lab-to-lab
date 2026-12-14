@@ -112,3 +112,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:#94a3b8;font-size
 .sep{color:#cbd5e1}
 .labinfo .ck{color:#7c2d12}
 .oref + .labrow{border-top:0}
+.oref.sugg{background:transparent;border-style:dashed;border-inline-start-style:solid;opacity:.92}
+.oref.sugg .olabel{color:#c2410c}
+.oref.sugg .oprice{color:#ea580c}
+.oref + .oref{margin-top:4px}
