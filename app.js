@@ -57,9 +57,9 @@ Promise.all([
   labs.forEach(l => { if (l.note) S.labNote[l.name_ar] = l.note; });
   buildGroups();
   buildChips();
-  $('sub').textContent = `${fmt(rows.length)} سطر سعر · ${fmt(S.groups.length)} تحليل · ${labs.filter(l=>l.rows>0).length} معمل بقائمة أسعار` +
+  $('sub').textContent = `${fmt(rows.length)} سطر سعر · ${fmt(S.groups.length)} تحليل · ${labs.filter(l=>l.rows>0).length} معمل` +
     (S.orange.length ? ` · قائمة أورنج ${fmt(S.orange.length)} تحليل` : '');
-  $('foot').textContent = 'تم بناء الملف من ' + labs.filter(l=>l.rows>0).length + ' قائمة سعر رسمية.';
+  $('foot').textContent = 'تم بناء الملف من قوائم ' + labs.filter(l=>l.rows>0).length + ' معمل. اللي من غير سعر: يتم التواصل مع المعمل.';
   const m = decodeURIComponent(location.hash||'').match(/^#q=(.*)$/);
   if (m){ $('q').value = m[1]; S.q = m[1]; $('clear').classList.add('on'); }
   render();
@@ -129,6 +129,21 @@ function buildGroups(){
     g.nLabs = new Set(g.rows.map(r => r.lab)).size;
     const full = norm(parts.join(' '));
     g.search = full + ' ' + stripAl(full);
+    // search tiers: abbreviation/code (1st), English (2nd), Arabic (3rd)
+    g.abbr = new Set();
+    const en = [], arr = [];
+    parts.forEach(p => {
+      const n = norm(p);
+      if (!n) return;
+      if (/[\u0621-\u064A]/.test(n)) arr.push(n); else en.push(n);
+      if (!/[\u0621-\u064A]/.test(n) && n.length <= 12 && n.split(' ').length <= 2 && !/^\d+$/.test(n)) g.abbr.add(n);
+    });
+    g.rows.forEach(r => { if (r.code) g.abbr.add(norm(r.code)); });
+    (g.name.match(/\(([^()]{2,12})\)/g) || []).forEach(m => g.abbr.add(norm(m)));
+    const enS = en.join(' ');
+    g.enSearch = enS;
+    const arS = arr.join(' ');
+    g.arSearch = arS + ' ' + stripAl(arS);
     g.grams = grams(g.search);
     g.nameGrams = grams(g.nameN + ' ' + (g.key||''));
     g.arGrams = [...new Set((g.rows.flatMap(r => r.aliases||[]).filter(a => /[\u0600-\u06FF]/.test(a))))].slice(0,6).map(a => grams(norm(a)));
@@ -190,18 +205,27 @@ function searchGroups(){
   for (let i=0;i<pool.length;i++){
     const g = pool[i];
     let s = 0;
-    for (const v of qv){
-      const at = g.search.indexOf(v);
-      if (at >= 0){
-        s = 100 - Math.min(at,40)*0.5;
-        if (at === 0 || g.search[at-1] === ' ') s += 25;
-        if (g.search.indexOf(' ' + v + ' ') >= 0) s += 70;
-        if (g.nameN === v) s += 120;
-        else if (g.nameN.startsWith(v)) s += 45;
-        else if (g.nameN.indexOf(v) >= 0) s += 20;
-        break;
+    // 1) abbreviation / code exact hit
+    for (const v of qv){ if (g.abbr.has(v)) { s = 1000 + (g.nameN.indexOf(v) >= 0 ? 30 : 0) + g.nLabs; break; } }
+    // 2) English name (full or partial), 3) Arabic
+    if (!s) for (const [hay, base] of [[g.enSearch, 400], [g.arSearch, 0]]){
+      for (const v of qv){
+        const at = hay.indexOf(v);
+        if (at >= 0){
+          s = base + 100 - Math.min(at,40)*0.5;
+          if (at === 0 || hay[at-1] === ' ') s += 25;
+          if ((' ' + hay + ' ').indexOf(' ' + v + ' ') >= 0) s += 70;
+          if (g.nameN === v) s += 120;
+          else if (g.nameN.startsWith(v)) s += 45;
+          else if (g.nameN.indexOf(v) >= 0) s += 20;
+          const qt = v.split(' ').filter(t => t.length > 2);
+          if (qt.length > 1) s += 60 * qt.filter(t => g.nameN.indexOf(t) >= 0).length / qt.length;
+          break;
+        }
       }
+      if (s) break;
     }
+    if (!s){ for (const v of qv){ const at = g.search.indexOf(v); if (at >= 0){ s = 60; break; } } }
     if (!s){
       let d = Math.max(dice(qg, g.nameGrams), dice(qg, g.grams)*0.5);
       for (const st of g.arGrams) { const dd = dice(qg, st); if (dd > d) d = dd; }
@@ -324,7 +348,7 @@ function card(g){
     const tat = best.tat || rs.map(r=>r.tat).find(Boolean) || '';
     const ed = S.listEdition[best.lab + '|' + best.list] || '';
     return Object.assign({lab: best.lab, price: best.price, code, sample, tat, page: best.page,
-      ed, cat: best.category||'', status: best.status||null,
+      ed, cat: best.category||'', status: best.status||null, desc: best.desc||'',
       pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'',
       labnote: (S.labNote||{})[best.lab]||''}, extra||{});
   };
@@ -343,6 +367,7 @@ function card(g){
 
   const body = entries.map(e => {
     const det = [];
+    if (e.desc) det.push(`<span class="pnote">${esc(e.desc)}</span>`);
     if (e.code) det.push(pair('كود', e.code));
     if (e.sample) det.push(pair('عينة', e.sample));
     if (e.tat) det.push(pair('مدة', e.tat));

@@ -213,7 +213,7 @@
  },
  {
   "id": "generations",
-  "name_ar": "جينيريشنز",
+  "name_ar": "Generations Genetics",
   "name_en": "Generations Genetics",
   "has_prices": true,
   "contact": "01222913333",
@@ -257,29 +257,53 @@
   "contact": "+201066686440",
   "contact_kind": "whatsapp",
   "note": "فرع مصر – الزمالك",
-  "lists": [],
-  "rows": 0
+  "lists": [
+   {
+    "id": "snb2026",
+    "name": "كتالوج SNB 2026",
+    "edition": "12 يناير 2026",
+    "pages": "",
+    "prices": false
+   }
+  ],
+  "rows": 5544
  },
  {
   "id": "mass",
-  "name_ar": "ماس",
+  "name_ar": "Mass Diagnostics",
   "name_en": "Mass",
   "has_prices": false,
   "contact": "+20 1080691535",
   "contact_kind": "whatsapp",
   "note": "",
-  "lists": [],
-  "rows": 0
+  "lists": [
+   {
+    "id": "list",
+    "name": "قائمة التحاليل",
+    "edition": "",
+    "pages": "",
+    "prices": false
+   }
+  ],
+  "rows": 1361
  },
  {
   "id": "hassan",
-  "name_ar": "حسن هيلث",
+  "name_ar": "Hassan Health",
   "name_en": "Hassan Health",
-  "has_prices": false,
+  "has_prices": true,
   "contact": "+20 1033359444",
   "contact_kind": "mobile",
-  "note": "",
-  "lists": [],
-  "rows": 0
+  "note": "الأسعار غير شاملة ضريبة القيمة المضافة 14%",
+  "lists": [
+   {
+    "id": "site",
+    "name": "أسعار الموقع",
+    "edition": "14 ديسمبر 2026",
+    "pages": "",
+    "prices": true
+   }
+  ],
+  "rows": 19
  }
 ]
