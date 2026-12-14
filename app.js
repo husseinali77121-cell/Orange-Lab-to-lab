@@ -329,7 +329,7 @@ function priceText(e){
   if (e.price != null) return fmt(e.price) + ' ج.م';
   if (e.pmin != null && e.pmax != null && e.pmin !== e.pmax) return fmt(e.pmin) + ' - ' + fmt(e.pmax) + ' ج.م';
   if (e.pmin != null) return fmt(e.pmin) + ' ج.م';
-  if (e.status === 'موقوف') return 'موقوف';
+  if (e.status === 'موقوف') return 'موقوف' + (e.oldPrice != null ? ` <s class="old">كان ${fmt(e.oldPrice)} ج.م</s>` : '');
   return 'يتم التواصل مع المعمل';
 }
 
@@ -429,7 +429,8 @@ function card(g){
     // suspended test: one line, badge only, no price; an available priced row wins
     const priced = rs.filter(r => r.price != null).sort((a,b) => a.price - b.price);
     if (rs.some(r => r.status === 'موقوف'))
-      entries.push(mk(rs.find(r => r.status === 'موقوف'), rs, {status:'موقوف', price:null, pmin:null, pmax:null, pnote:'', ed:''}));
+      entries.push(mk(rs.find(r => r.status === 'موقوف'), rs, {status:'موقوف', price:null, pmin:null, pmax:null, pnote:'', ed:'',
+        oldPrice: priced.length ? priced[0].price : null}));
     else entries.push(mk(priced[0] || rs[0], rs));
   });
   entries.sort((a,b) => ((a.price==null)-(b.price==null)) || ((a.price||0)-(b.price||0)) || a.lab.localeCompare(b.lab));
