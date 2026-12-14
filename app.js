@@ -42,9 +42,10 @@ Promise.all([
   fetch('data.json').then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('labs.json').then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('orange.json').then(r => r.ok ? r.json() : []).catch(() => []),
-  fetch('abbreviations.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
-]).then(([rows, labs, orange, abbr]) => {
-  S.rows = rows; S.labs = labs; S.orange = orange || [];
+  fetch('abbreviations.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('titles.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+]).then(([rows, labs, orange, abbr, titles]) => {
+  S.rows = rows; S.labs = labs; S.orange = orange || []; S.titles = titles || {};
   S.abbr = new Map();
   Object.entries(abbr || {}).forEach(([k, v]) => {
     const ex = [v && v.en, v && v.ar].filter(Boolean).map(norm).filter(Boolean);
@@ -111,14 +112,18 @@ function buildGroups(){
     g.names.forEach((c, n) => {
       if (c > bc || (c === bc && n.length < best.length)) { best = n; bc = c; }
     });
+    const t = g.key && S.titles && S.titles[g.key];
+    if (t && t.n) best = t.n;
     g.name = best;
     g.nameN = norm(best);
-    g.nameAr = '';
+    g.nameAr = (t && t.ar) || '';
     const parts = [best];
     const codes = [];
     let minPrice = Infinity, priced = 0;
     g.rows.forEach(r => {
       if (!g.nameAr && r.name_ar) g.nameAr = r.name_ar;
+      if (r.name && r.name !== best) parts.push(r.name);
+      if (r.name_ar) parts.push(r.name_ar);
       if (r.code) codes.push(r.code);
       (r.aliases||[]).forEach(a => parts.push(a));
       if (r.key) parts.push(r.key);
