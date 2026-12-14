@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسعار معامل أورنج لاب</title>
+<meta name="description" content="أداة داخلية للبحث عن سعر أي تحليل في معامل أورنج لاب الشريكة">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">OL</span>
+    <div>
+      <h1>أسعار معامل أورنج لاب</h1>
+      <p id="sub" class="sub">جارٍ التحميل…</p>
+    </div>
+  </div>
+  <div class="searchwrap">
+    <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+           placeholder="اكتب اسم التحليل أو الكود… عربي أو إنجليزي" aria-label="بحث">
+    <button id="clear" class="clear" type="button" aria-label="مسح">×</button>
+  </div>
+  <nav id="labs" class="chips" aria-label="تصفية بالمعمل"></nav>
+</header>
+
+<main>
+  <div id="status" class="status" hidden></div>
+  <section id="results" class="cards"></section>
+  <section id="near" class="cards" hidden>
+    <h2 class="nearhead">قريب من</h2>
+    <div id="nearlist"></div>
+  </section>
+  <div id="more" class="morewrap" hidden><button id="morebtn" class="more" type="button">عرض المزيد</button></div>
+  <section id="labinfo" class="labinfo" hidden></section>
+</main>
+
+<footer>
+  <p>الأسعار كما وردت في قوائم المعامل الرسمية، بالجنيه المصري. الأداة للاستخدام الداخلي فقط.</p>
+  <p id="foot"></p>
+</footer>
+
+<noscript><p class="warn">هذه الصفحة تحتاج تشغيل JavaScript.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+[
+ {
+  "id": "alborg",
+  "name_ar": "البرج لاب",
+  "name_en": "Al Borg",
+  "has_prices": true,
+  "contact": "01122520938",
+  "contact_kind": "whatsapp",
+  "note": "",
+  "lists": [
+   {
+    "id": "l2l2026",
+    "name": "لاب تو لاب القاهرة والصعيد 2026",
+    "edition": "2026",
+    "pages": "1-19",
+    "prices": true
+   },
+   {
+    "id": "full",
+    "name": "القائمة الكاملة بالكود (بدون أسعار)",
+    "edition": "",
+    "pages": "1-97",
+    "prices": false
+   }
+  ],
+  "rows": 3656,
+  "hotline": "19911"
+ },
+ {
+  "id": "nile",
+  "name_ar": "معامل النيل",
+  "name_en": "El Nile",
+  "has_prices": true,
+  "contact": "15504",
+  "contact_kind": "hotline",
+  "note": "",
+  "lists": [
+   {
+    "id": "main2026",
+    "name": "قائمة الأسعار الرئيسية 2026",
+    "edition": "2026",
+    "pages": "1-18",
+    "prices": true
+   },
+   {
+    "id": "detail2026",
+    "name": "القائمة التفصيلية 2026 (1 أبريل 2026)",
+    "edition": "1 أبريل 2026",
+    "pages": "1-40",
+    "prices": true
+   }
+  ],
+  "rows": 1516
+ },
+ {
+  "id": "mokhtabar",
+  "name_ar": "المختبر",
+  "name_en": "Al Mokhtabar",
+  "has_prices": true,
+  "contact": "19014",
+  "contact_kind": "hotline",
+  "note": "",
+  "lists": [
+   {
+    "id": "l2l2025",
+    "name": "لاب تو لاب فبراير 2025",
+    "edition": "فبراير 2025",
+    "pages": "1-20",
+    "prices": true
+   }
+  ],
+  "rows": 956
+ },
+ {
+  "id": "ansari",
+  "name_ar": "العنصري",
+  "name_en": "Al Ansari",
+  "has_prices": true,
+  "contact": "19324",
+  "contact_kind": "hotline",
+  "note": "",
+  "lists": [
+   {
+    "id": "main",
+    "name": "قائمة الأسعار",
+    "edition": "",
+    "pages": "1-21",
+    "prices": true
+   }
+  ],
+  "rows": 962
+ },
+ {
+  "id": "royal",
+  "name_ar": "رويال لاب",
+  "name_en": "Royal Lab",
+  "has_prices": true,
+  "contact": "16064",
+  "contact_kind": "hotline",
+  "note": "",
+  "lists": [
+   {
+    "id": "l2l2024",
+    "name": "لاب تو لاب القاهرة 2024",
+    "edition": "2024",
+    "pages": "1-32",
+    "prices": true
+   }
+  ],
+  "rows": 554
+ },
+ {
+  "id": "genelab",
+  "name_ar": "جين لاب",
+  "name_en": "Gene Lab",
+  "has_prices": true,
+  "contact": "01093492296 / 01225547385 / 01065354772",
+  "contact_kind": "mobile",
+  "note": "",
+  "lists": [
+   {
+    "id": "l2l2024",
+    "name": "لاب تو لاب 2024",
+    "edition": "2024",
+    "pages": "1-7",
+    "prices": true
+   }
+  ],
+  "rows": 63
+ },
+ {
+  "id": "masar",
+  "name_ar": "مسار لاب",
+  "name_en": "Masar Lab",
+  "has_prices": true,
+  "contact": "",
+  "contact_kind": "",
+  "note": "",
+  "lists": [
+   {
+    "id": "l2l",
+    "name": "لاب تو لاب",
+    "edition": "",
+    "pages": "1-39",
+    "prices": true
+   }
+  ],
+  "rows": 455
+ },
+ {
+  "id": "tarek",
+  "name_ar": "معمل طارق",
+  "name_en": "Tarek Lab",
+  "has_prices": true,
+  "contact": "",
+  "contact_kind": "",
+  "note": "",
+  "lists": [
+   {
+    "id": "apr2026",
+    "name": "قائمة الأسعار أبريل 2026",
+    "edition": "أبريل 2026",
+    "pages": "1-18",
+    "prices": true
+   }
+  ],
+  "rows": 548
+ },
+ {
+  "id": "pharmagen",
+  "name_ar": "فارماجين",
+  "name_en": "Pharmagen",
+  "has_prices": true,
+  "contact": "01148873655",
+  "contact_kind": "mobile",
+  "note": "",
+  "lists": [
+   {
+    "id": "main",
+    "name": "قائمة أسعار التحاليل",
+    "edition": "",
+    "pages": "2",
+    "prices": true
+   }
+  ],
+  "rows": 23
+ },
+ {
+  "id": "asafra",
+  "name_ar": "المبرة",
+  "name_en": "Asafra (مبرة العصافرة)",
+  "has_prices": true,
+  "contact": "",
+  "contact_kind": "",
+  "note": "",
+  "lists": [
+   {
+    "id": "book2026",
+    "name": "كتيب المعامل 2026 - الإصدار الثالث عشر",
+    "edition": "إصدار 13 - 2026",
+    "pages": "",
+    "prices": true
+   },
+   {
+    "id": "suspended",
+    "name": "التحاليل غير المتاحة مؤقتًا",
+    "edition": "",
+    "pages": "",
+    "prices": false
+   }
+  ],
+  "rows": 1344
+ },
+ {
+  "id": "generations",
+  "name_ar": "جينيريشنز",
+  "name_en": "Generations Genetics",
+  "has_prices": true,
+  "contact": "01222913333",
+  "contact_kind": "mobile",
+  "note": "",
+  "lists": [
+   {
+    "id": "site",
+    "name": "أسعار الموقع",
+    "edition": "",
+    "pages": "",
+    "prices": true
+   }
+  ],
+  "rows": 9
+ },
+ {
+  "id": "misrlab",
+  "name_ar": "معمل مصر",
+  "name_en": "Misr Lab",
+  "has_prices": true,
+  "contact": "01013330947",
+  "contact_kind": "whatsapp",
+  "note": "الأسعار تشمل ضريبة القيمة المضافة",
+  "lists": [
+   {
+    "id": "site",
+    "name": "أسعار الموقع",
+    "edition": "",
+    "pages": "",
+    "prices": true
+   }
+  ],
+  "rows": 79
+ },
+ {
+  "id": "spain",
+  "name_ar": "إسبانيا / SNB",
+  "name_en": "Spain / SNB",
+  "has_prices": false,
+  "contact": "+201066686440",
+  "contact_kind": "whatsapp",
+  "note": "فرع مصر – الزمالك",
+  "lists": [],
+  "rows": 0
+ },
+ {
+  "id": "mass",
+  "name_ar": "ماس",
+  "name_en": "Mass",
+  "has_prices": false,
+  "contact": "+20 1080691535",
+  "contact_kind": "whatsapp",
+  "note": "",
+  "lists": [],
+  "rows": 0
+ },
+ {
+  "id": "hassan",
+  "name_ar": "حسن هيلث",
+  "name_en": "Hassan Health",
+  "has_prices": false,
+  "contact": "+20 1033359444",
+  "contact_kind": "mobile",
+  "note": "",
+  "lists": [],
+  "rows": 0
+ }
+]

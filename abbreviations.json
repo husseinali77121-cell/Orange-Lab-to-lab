@@ -1,0 +1,418 @@
+{
+ "CBC": {
+  "en": "Complete Blood Count",
+  "ar": "صورة دم كاملة"
+ },
+ "Hb": {
+  "en": "Hemoglobin",
+  "ar": "هيموجلوبين"
+ },
+ "HCT": {
+  "en": "Hematocrit",
+  "ar": "نسبة الهيماتوكريت"
+ },
+ "PLT": {
+  "en": "Platelets",
+  "ar": "الصفائح الدموية"
+ },
+ "WBC": {
+  "en": "White Blood Cells",
+  "ar": "كرات الدم البيضاء"
+ },
+ "RBC": {
+  "en": "Red Blood Cells",
+  "ar": "كرات الدم الحمراء"
+ },
+ "ESR": {
+  "en": "Erythrocyte Sedimentation Rate",
+  "ar": "سرعة الترسيب"
+ },
+ "CRP": {
+  "en": "C-Reactive Protein",
+  "ar": "بروتين سي التفاعلي"
+ },
+ "TSH": {
+  "en": "Thyroid Stimulating Hormone",
+  "ar": "هرمون الغدة الدرقية المنشط"
+ },
+ "FT3": {
+  "en": "Free T3",
+  "ar": "ثلاثي يودوثيرونين الحر"
+ },
+ "FT4": {
+  "en": "Free T4",
+  "ar": "ثيروكسين حر"
+ },
+ "T3": {
+  "en": "Triiodothyronine",
+  "ar": "ثلاثي يودوثيرونين"
+ },
+ "T4": {
+  "en": "Thyroxine",
+  "ar": "ثيروكسين"
+ },
+ "HbA1c": {
+  "en": "Glycated Hemoglobin",
+  "ar": "السكر التراكمي"
+ },
+ "FBS": {
+  "en": "Fasting Blood Sugar",
+  "ar": "سكر صائم"
+ },
+ "RBS": {
+  "en": "Random Blood Sugar",
+  "ar": "سكر عشوائي"
+ },
+ "OGTT": {
+  "en": "Oral Glucose Tolerance Test",
+  "ar": "اختبار تحمل الجلوكوز"
+ },
+ "GTT": {
+  "en": "Glucose Tolerance Test",
+  "ar": "اختبار تحمل الجلوكوز"
+ },
+ "ALT": {
+  "en": "Alanine Aminotransferase",
+  "ar": "إنزيم الكبد ALT"
+ },
+ "AST": {
+  "en": "Aspartate Aminotransferase",
+  "ar": "إنزيم الكبد AST"
+ },
+ "SGPT": {
+  "en": "Serum Glutamic Pyruvic Transaminase",
+  "ar": "إنزيم الكبد ALT"
+ },
+ "SGOT": {
+  "en": "Serum Glutamic Oxaloacetic Transaminase",
+  "ar": "إنزيم الكبد AST"
+ },
+ "ALP": {
+  "en": "Alkaline Phosphatase",
+  "ar": "الفوسفاتيز القلوي"
+ },
+ "GGT": {
+  "en": "Gamma Glutamyl Transferase",
+  "ar": "جاما جي تي"
+ },
+ "BUN": {
+  "en": "Blood Urea Nitrogen",
+  "ar": "نيتروجين اليوريا"
+ },
+ "LDH": {
+  "en": "Lactate Dehydrogenase",
+  "ar": "لاكتات ديهيدروجينيز"
+ },
+ "CPK": {
+  "en": "Creatine Phosphokinase",
+  "ar": "كرياتين فوسفوكيناز"
+ },
+ "CK": {
+  "en": "Creatine Kinase",
+  "ar": "كرياتين كيناز"
+ },
+ "AMH": {
+  "en": "Anti-Mullerian Hormone",
+  "ar": "هرمون مضاد مولر"
+ },
+ "PSA": {
+  "en": "Prostate-Specific Antigen",
+  "ar": "مستضد البروستاتا النوعي"
+ },
+ "CEA": {
+  "en": "Carcinoembryonic Antigen",
+  "ar": "مستضد سرطاني جنيني"
+ },
+ "AFP": {
+  "en": "Alpha Fetoprotein",
+  "ar": "ألفا فيتوبروتين"
+ },
+ "CA 125": {
+  "en": "Cancer Antigen 125",
+  "ar": "مستضد السرطان 125"
+ },
+ "CA 15.3": {
+  "en": "Cancer Antigen 15.3",
+  "ar": "مستضد السرطان 15.3"
+ },
+ "ANA": {
+  "en": "Antinuclear Antibodies",
+  "ar": "أجسام مضادة للنواة"
+ },
+ "ASO": {
+  "en": "Antistreptolysin O",
+  "ar": "مضاد الستربتوليسين"
+ },
+ "RF": {
+  "en": "Rheumatoid Factor",
+  "ar": "العامل الروماتويدي"
+ },
+ "PT": {
+  "en": "Prothrombin Time",
+  "ar": "زمن البروثرومبين"
+ },
+ "INR": {
+  "en": "International Normalized Ratio",
+  "ar": "نسبة السيولة الدولية"
+ },
+ "APTT": {
+  "en": "Activated Partial Thromboplastin Time",
+  "ar": "زمن الثرومبوبلاستين الجزئي"
+ },
+ "D-dimer": {
+  "en": "D-Dimer",
+  "ar": "دي دايمر"
+ },
+ "VDRL": {
+  "en": "Venereal Disease Research Laboratory",
+  "ar": "تحليل الزهري"
+ },
+ "HCV": {
+  "en": "Hepatitis C Virus",
+  "ar": "فيروس سي"
+ },
+ "HBV": {
+  "en": "Hepatitis B Virus",
+  "ar": "فيروس بي"
+ },
+ "HAV": {
+  "en": "Hepatitis A Virus",
+  "ar": "فيروس A"
+ },
+ "HIV": {
+  "en": "Human Immunodeficiency Virus",
+  "ar": "فيروس نقص المناعة"
+ },
+ "CMV": {
+  "en": "Cytomegalovirus",
+  "ar": "الفيروس المضخم للخلايا"
+ },
+ "EBV": {
+  "en": "Epstein-Barr Virus",
+  "ar": "فيروس إبشتاين بار"
+ },
+ "HSV": {
+  "en": "Herpes Simplex Virus",
+  "ar": "فيروس الهربس"
+ },
+ "HPV": {
+  "en": "Human Papilloma Virus",
+  "ar": "فيروس الورم الحلمي"
+ },
+ "PCR": {
+  "en": "Polymerase Chain Reaction",
+  "ar": "تفاعل البلمرة المتسلسل"
+ },
+ "ELISA": {
+  "en": "Enzyme-Linked Immunosorbent Assay",
+  "ar": "الإليزا"
+ },
+ "FSH": {
+  "en": "Follicle Stimulating Hormone",
+  "ar": "الهرمون المنشط للحوصلة"
+ },
+ "LH": {
+  "en": "Luteinizing Hormone",
+  "ar": "الهرمون المنشط للتبويض"
+ },
+ "PRL": {
+  "en": "Prolactin",
+  "ar": "هرمون الحليب"
+ },
+ "E2": {
+  "en": "Estradiol",
+  "ar": "استراديول"
+ },
+ "PTH": {
+  "en": "Parathyroid Hormone",
+  "ar": "هرمون الغدة الجار درقية"
+ },
+ "IgE": {
+  "en": "Immunoglobulin E",
+  "ar": "جلوبيولين مناعي E"
+ },
+ "IgG": {
+  "en": "Immunoglobulin G",
+  "ar": "جلوبيولين مناعي G"
+ },
+ "IgA": {
+  "en": "Immunoglobulin A",
+  "ar": "جلوبيولين مناعي A"
+ },
+ "IgM": {
+  "en": "Immunoglobulin M",
+  "ar": "جلوبيولين مناعي M"
+ },
+ "B12": {
+  "en": "Vitamin B12",
+  "ar": "فيتامين ب12"
+ },
+ "Vit D": {
+  "en": "Vitamin D",
+  "ar": "فيتامين د"
+ },
+ "G6PD": {
+  "en": "Glucose-6-Phosphate Dehydrogenase",
+  "ar": "إنزيم جي6 بي دي"
+ },
+ "TPO": {
+  "en": "Thyroid Peroxidase",
+  "ar": "بيروكسيديز الغدة الدرقية"
+ },
+ "TG": {
+  "en": "Thyroglobulin",
+  "ar": "ثيروجلوبيولين"
+ },
+ "ACTH": {
+  "en": "Adrenocorticotropic Hormone",
+  "ar": "الهرمون المنبه لقشرة الكظر"
+ },
+ "ADH": {
+  "en": "Antidiuretic Hormone",
+  "ar": "الهرمون المضاد للإدرار"
+ },
+ "TLC": {
+  "en": "Total Leucocytic Count",
+  "ar": "تعداد كرات الدم البيضاء"
+ },
+ "DLC": {
+  "en": "Differential Leucocytic Count",
+  "ar": "التفريقية"
+ },
+ "MCV": {
+  "en": "Mean Corpuscular Volume",
+  "ar": "متوسط حجم الكرية"
+ },
+ "MCH": {
+  "en": "Mean Corpuscular Hemoglobin",
+  "ar": "متوسط هيموجلوبين الكرية"
+ },
+ "MCHC": {
+  "en": "Mean Corpuscular Hemoglobin Concentration",
+  "ar": "متوسط تركيز هيموجلوبين الكرية"
+ },
+ "TFT": {
+  "en": "Thyroid Function Test",
+  "ar": "وظائف الغدة الدرقية"
+ },
+ "LFT": {
+  "en": "Liver Function Test",
+  "ar": "وظائف الكبد"
+ },
+ "RFT": {
+  "en": "Renal Function Test",
+  "ar": "وظائف الكلى"
+ },
+ "KFT": {
+  "en": "Kidney Function Test",
+  "ar": "وظائف الكلى"
+ },
+ "FMF": {
+  "en": "Familial Mediterranean Fever",
+  "ar": "حمى البحر المتوسط"
+ },
+ "SMA": {
+  "en": "Spinal Muscular Atrophy",
+  "ar": "ضمور العضلات الشوكي"
+ },
+ "PKU": {
+  "en": "Phenylketonuria",
+  "ar": "بيلة الفينيل كيتون"
+ },
+ "GSD": {
+  "en": "Glycogen Storage Disease",
+  "ar": "أمراض تخزين الجليكوجين"
+ },
+ "VLCFA": {
+  "en": "Very Long Chain Fatty Acids",
+  "ar": "الأحماض الدهنية طويلة السلسلة"
+ },
+ "MMA": {
+  "en": "Methylmalonic Acid",
+  "ar": "حمض الميثيل مالونيك"
+ },
+ "DMD": {
+  "en": "Duchenne Muscular Dystrophy",
+  "ar": "ضمور العضلات دوشين"
+ },
+ "MPS": {
+  "en": "Mucopolysaccharidosis",
+  "ar": "عديد السكاريد المخاطي"
+ },
+ "NPD": {
+  "en": "Niemann Pick Disease",
+  "ar": "مرض نيمان بيك"
+ },
+ "ADA": {
+  "en": "Adenosine Deaminase",
+  "ar": "إنزيم الأدينوزين دياميناز"
+ },
+ "HLA": {
+  "en": "Human Leukocyte Antigen",
+  "ar": "مستضد الكريات البيضاء البشري"
+ },
+ "MTHFR": {
+  "en": "Methylenetetrahydrofolate Reductase",
+  "ar": "إنزيم الميثيلين تتراهيدروفولات"
+ },
+ "RIA": {
+  "en": "Radioimmunoassay",
+  "ar": "التحليل المناعي الإشعاعي"
+ },
+ "NIPT": {
+  "en": "Non-Invasive Prenatal Testing",
+  "ar": "تحليل ما قبل الولادة غير التداخلي"
+ },
+ "WES": {
+  "en": "Whole Exome Sequencing",
+  "ar": "تسلسل الإكسوم الكامل"
+ },
+ "WGS": {
+  "en": "Whole Genome Sequencing",
+  "ar": "تسلسل الجينوم الكامل"
+ },
+ "PGT": {
+  "en": "Preimplantation Genetic Testing",
+  "ar": "الفحص الجيني للأجنة قبل الزرع"
+ },
+ "PGD": {
+  "en": "Preimplantation Genetic Diagnosis",
+  "ar": "التشخيص الجيني قبل الزرع"
+ },
+ "CMA": {
+  "en": "Chromosomal Microarray",
+  "ar": "المصفوفة الكروموسومية"
+ },
+ "CNV": {
+  "en": "Copy Number Variation",
+  "ar": "تغير عدد النسخ"
+ },
+ "NGS": {
+  "en": "Next Generation Sequencing",
+  "ar": "التسلسل الجيني المتقدم"
+ },
+ "FISH": {
+  "en": "Fluorescence In Situ Hybridization",
+  "ar": "التهجين الموضعي المتألق"
+ },
+ "MLPA": {
+  "en": "Multiplex Ligation-dependent Probe Amplification",
+  "ar": "تفاعل تضخيم المسابر المتعدد"
+ },
+ "PND": {
+  "en": "Prenatal Diagnosis",
+  "ar": "التشخيص قبل الولادة"
+ },
+ "KF": {
+  "en": "Karyotype",
+  "ar": "تحليل الكروموسومات"
+ },
+ "THAL": {
+  "en": "Thalassemia",
+  "ar": "الثلاسيميا"
+ },
+ "CF": {
+  "en": "Cystic Fibrosis",
+  "ar": "التليف الكيسي"
+ }
+}
