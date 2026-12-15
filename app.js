@@ -1,4 +1,4 @@
-const ASSET_V = '20261215f';  /* bump on every push (also in index.html) so browsers load the new files */
+const ASSET_V = '20261215g';  /* bump on every push (also in index.html) so browsers load the new files */
 'use strict';
 
 /* ---------- normalization ---------- */
@@ -332,7 +332,7 @@ function eurToEgp(str){
   return String(str).split(/\s*[–-]\s*/).map(v => fmt(Math.round(parseFloat(v) * EUR_RATE / 10) * 10)).join(' – ');
 }
 function priceText(e){
-  if (e.price != null) return fmt(e.price) + ' ج.م' + (e.pold ? ' <small class="oldtag">سعر قديم</small>' : '');
+  if (e.price != null) return fmt(e.price) + ' ج.م' + (e.pold ? ' <small class="oldtag">سعر قديم</small>' : '') + (e.psite ? ' <small class="oldtag">سعر موقع البرج</small>' : '');
   if (e.pmin != null && e.pmax != null && e.pmin !== e.pmax) return fmt(e.pmin) + ' - ' + fmt(e.pmax) + ' ج.م';
   if (e.pmin != null) return fmt(e.pmin) + ' ج.م';
   if (e.eur && e.status !== 'موقوف') return `<span dir="ltr">${esc(e.eur)} €</span> / ${eurToEgp(e.eur)} ج.م <small class="oldtag">سعر قديم</small>`;
@@ -394,12 +394,12 @@ function suggestPrice(g){
   });
   if (!best) return null;
   const b = best.price, m = b < 500 ? 3 : (b <= 2000 ? 2.5 : 2);
-  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code, old: !!best.price_old};
+  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code, old: !!best.price_old, site: !!best.price_site};
 }
 function suggestBlock(g){
   const sp = suggestPrice(g);
   if (!sp) return '';
-  const det = [pair('على أساس', sp.lab + ' ' + fmt(sp.base) + ' ج.م' + (sp.old ? ' (سعر قديم)' : '') + ' × ' + sp.mult)];
+  const det = [pair('على أساس', sp.lab + ' ' + fmt(sp.base) + ' ج.م' + (sp.old ? ' (سعر قديم)' : '') + (sp.site ? ' (سعر موقع البرج)' : '') + ' × ' + sp.mult)];
   if (sp.code) det.push(pair('كود', sp.code));
   return `<div class="oref sugg"><div class="orow">
       <div class="olabel">سعر مقترح لأورنج (بدون خصم)</div>
@@ -445,7 +445,7 @@ function card(g){
     const ed = S.listEdition[best.lab + '|' + best.list] || '';
     return Object.assign({lab: best.lab, price: best.price, code, sample, tat, page: best.page,
       ed, cat: best.category||'', status: best.status||null, desc: best.desc||'',
-      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old, tname: best.name||'', eur: best.price_eur || rs.map(r=>r.price_eur).find(Boolean) || '',
+      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old, psite: !!best.price_site, tname: best.name||'', eur: best.price_eur || rs.map(r=>r.price_eur).find(Boolean) || '',
       labnote: (S.labNote||{})[best.lab]||''}, extra||{});
   };
   byLab.forEach((rs, lab) => {
