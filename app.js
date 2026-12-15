@@ -1,4 +1,4 @@
-const ASSET_V = '20261215b';  /* bump on every push (also in index.html) so browsers load the new files */
+const ASSET_V = '20261215c';  /* bump on every push (also in index.html) so browsers load the new files */
 'use strict';
 
 /* ---------- normalization ---------- */
@@ -326,11 +326,16 @@ function render(){
   $('more').hidden = fuzzy || total <= page.length;
 }
 
+/* euro public prices (Spanish lab): converted at the Central Bank of Egypt rate below, rounded to 10 EGP */
+const EUR_RATE = 58.52, EUR_RATE_DATE = '15 ديسمبر 2026';
+function eurToEgp(str){
+  return String(str).split(/\s*[–-]\s*/).map(v => fmt(Math.round(parseFloat(v) * EUR_RATE / 10) * 10)).join(' – ');
+}
 function priceText(e){
   if (e.price != null) return fmt(e.price) + ' ج.م' + (e.pold ? ' <small class="oldtag">سعر قديم</small>' : '');
   if (e.pmin != null && e.pmax != null && e.pmin !== e.pmax) return fmt(e.pmin) + ' - ' + fmt(e.pmax) + ' ج.م';
   if (e.pmin != null) return fmt(e.pmin) + ' ج.م';
-  if (e.eur && e.status !== 'موقوف') return `<span dir="ltr">${esc(e.eur)} €</span> <small class="oldtag">سعر قديم</small>`;
+  if (e.eur && e.status !== 'موقوف') return `<span dir="ltr">${esc(e.eur)} €</span> / ${eurToEgp(e.eur)} ج.م <small class="oldtag">سعر قديم</small>`;
   if (e.status === 'موقوف') return 'موقوف' + (e.oldPrice != null ? ` <s class="old">كان ${fmt(e.oldPrice)} ج.م</s>` : '');
   return 'يتم التواصل مع المعمل';
 }
@@ -462,7 +467,7 @@ function card(g){
     if (e.page) det.push(pair('ص', e.page));
     if (e.pnote) det.push(`<span class="pnote">${esc(e.pnote)}</span>`);
     if (e.labnote) det.push(`<span class="pnote">${esc(e.labnote)}</span>`);
-    if (e.eur && e.price == null) det.push(`<span class="pnote">سعر للجمهور في إسبانيا باليورو (شامل الضريبة)، مش سعر لاب تو لاب</span>`);
+    if (e.eur && e.price == null) det.push(`<span class="pnote">سعر للجمهور في إسبانيا باليورو (شامل الضريبة)، مش سعر لاب تو لاب. اليورو = ${EUR_RATE} ج بتاريخ ${EUR_RATE_DATE} (البنك المركزي)</span>`);
     if (e.price == null && e.pmin == null && e.status !== 'موقوف') {
       const c = contactHtml(S.labContact[e.lab]);
       if (c) det.push(`<span class="contact">${c}</span>`);
