@@ -348,6 +348,19 @@ function numLinks(str, kind){
   return String(str).split('/').map(x => x.trim()).filter(Boolean).map(n =>
     `<a class="tel" dir="ltr" href="${esc(telHref(n, kind))}"${kind==='whatsapp'?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`).join(' · ');
 }
+/* WhatsApp button with a ready price question about this exact test */
+function waNumber(lab){
+  if (!lab || !lab.contact || !['whatsapp','mobile'].includes(lab.contact_kind)) return '';
+  let d = String(lab.contact).split('/')[0].replace(/[^\d+]/g, '').replace(/^\+/, '');
+  if (d.startsWith('0')) d = '2' + d;
+  return /^20\d{10}$/.test(d) ? d : '';
+}
+function waButton(lab, e){
+  const d = waNumber(lab);
+  if (!d) return '';
+  const msg = `السلام عليكم، معاكم معمل أورنج لاب. بنستفسر عن سعر تحليل ${e.tname}${e.code ? ` (كود ${e.code})` : ''}، وهل متاح عندكم؟`;
+  return `<a class="wabtn" href="https://wa.me/${d}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">اسأل عن السعر على واتساب</a>`;
+}
 function contactHtml(lab){
   if (!lab) return '';
   const out = [];
@@ -422,7 +435,7 @@ function card(g){
     const ed = S.listEdition[best.lab + '|' + best.list] || '';
     return Object.assign({lab: best.lab, price: best.price, code, sample, tat, page: best.page,
       ed, cat: best.category||'', status: best.status||null, desc: best.desc||'',
-      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old,
+      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old, tname: best.name||'',
       labnote: (S.labNote||{})[best.lab]||''}, extra||{});
   };
   byLab.forEach((rs, lab) => {
@@ -447,6 +460,8 @@ function card(g){
     if (e.price == null && e.pmin == null && e.status !== 'موقوف') {
       const c = contactHtml(S.labContact[e.lab]);
       if (c) det.push(`<span class="contact">${c}</span>`);
+      const w = waButton(S.labContact[e.lab], e);
+      if (w) det.push(w);
     }
     return `<div class="labrow">
       <div class="labname">${esc(e.lab)}${e.ed?`<span class="ed">${esc(e.ed)}</span>`:''}${e.status==='موقوف'?'<span class="badge">موقوف</span>':''}</div>

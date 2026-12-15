@@ -120,3 +120,5 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:#94a3b8;font-size
 .price s.old{display:block;font-size:.72rem;font-weight:500;color:#9ca3af}
 
 .price .oldtag{display:inline-block;margin-inline-start:4px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:0 5px;font-size:.68rem;font-weight:600}
+.det .wabtn{display:inline-block;margin-top:4px;background:#25d366;color:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;text-decoration:none}
+.det .wabtn:hover{background:#1ebe5a}
