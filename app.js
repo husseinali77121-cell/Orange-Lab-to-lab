@@ -1,4 +1,4 @@
-const ASSET_V = '20261215a';  /* bump on every push (also in index.html) so browsers load the new files */
+const ASSET_V = '20261215b';  /* bump on every push (also in index.html) so browsers load the new files */
 'use strict';
 
 /* ---------- normalization ---------- */
@@ -330,6 +330,7 @@ function priceText(e){
   if (e.price != null) return fmt(e.price) + ' ج.م' + (e.pold ? ' <small class="oldtag">سعر قديم</small>' : '');
   if (e.pmin != null && e.pmax != null && e.pmin !== e.pmax) return fmt(e.pmin) + ' - ' + fmt(e.pmax) + ' ج.م';
   if (e.pmin != null) return fmt(e.pmin) + ' ج.م';
+  if (e.eur && e.status !== 'موقوف') return `<span dir="ltr">${esc(e.eur)} €</span> <small class="oldtag">سعر قديم</small>`;
   if (e.status === 'موقوف') return 'موقوف' + (e.oldPrice != null ? ` <s class="old">كان ${fmt(e.oldPrice)} ج.م</s>` : '');
   return 'يتم التواصل مع المعمل';
 }
@@ -439,7 +440,7 @@ function card(g){
     const ed = S.listEdition[best.lab + '|' + best.list] || '';
     return Object.assign({lab: best.lab, price: best.price, code, sample, tat, page: best.page,
       ed, cat: best.category||'', status: best.status||null, desc: best.desc||'',
-      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old, tname: best.name||'',
+      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old, tname: best.name||'', eur: best.price_eur || rs.map(r=>r.price_eur).find(Boolean) || '',
       labnote: (S.labNote||{})[best.lab]||''}, extra||{});
   };
   byLab.forEach((rs, lab) => {
@@ -461,6 +462,7 @@ function card(g){
     if (e.page) det.push(pair('ص', e.page));
     if (e.pnote) det.push(`<span class="pnote">${esc(e.pnote)}</span>`);
     if (e.labnote) det.push(`<span class="pnote">${esc(e.labnote)}</span>`);
+    if (e.eur && e.price == null) det.push(`<span class="pnote">سعر للجمهور في إسبانيا باليورو (شامل الضريبة)، مش سعر لاب تو لاب</span>`);
     if (e.price == null && e.pmin == null && e.status !== 'موقوف') {
       const c = contactHtml(S.labContact[e.lab]);
       if (c) det.push(`<span class="contact">${c}</span>`);
@@ -469,7 +471,7 @@ function card(g){
     }
     return `<div class="labrow">
       <div class="labname">${esc(e.lab)}${e.ed?`<span class="ed">${esc(e.ed)}</span>`:''}${e.status==='موقوف'?'<span class="badge">موقوف</span>':''}</div>
-      <div class="price${(e.price==null&&e.pmin==null)?' none':''}${e.status==='موقوف'&&e.price==null?' susp':''}">${priceText(e)}</div>
+      <div class="price${(e.price==null&&e.pmin==null&&!e.eur)?' none':''}${e.status==='موقوف'&&e.price==null?' susp':''}">${priceText(e)}</div>
       ${det.length?`<div class="det">${det.join('')}</div>`:''}
     </div>`;
   }).join('');
