@@ -1,4 +1,4 @@
-const ASSET_V = '20261215d';  /* bump on every push (also in index.html) so browsers load the new files */
+const ASSET_V = '20261215e';  /* bump on every push (also in index.html) so browsers load the new files */
 'use strict';
 
 /* ---------- normalization ---------- */
@@ -357,7 +357,7 @@ function numLinks(str, kind){
 }
 /* WhatsApp button with a ready price question about this exact test */
 /* labs that get the WhatsApp ask-price button; add a lab's id here to turn it on */
-const WA_ASK_LABS = new Set(['spain', 'alborg']);
+const WA_ASK_LABS = new Set(['spain', 'alborg', 'mass']);
 function waNumber(lab){
   if (!lab || !WA_ASK_LABS.has(lab.id)) return '';
   if (!lab.contact || !['whatsapp','mobile'].includes(lab.contact_kind)) return '';
