@@ -326,7 +326,7 @@ function render(){
 }
 
 function priceText(e){
-  if (e.price != null) return fmt(e.price) + ' ج.م';
+  if (e.price != null) return fmt(e.price) + ' ج.م' + (e.pold ? ' <small class="oldtag">سعر قديم</small>' : '');
   if (e.pmin != null && e.pmax != null && e.pmin !== e.pmax) return fmt(e.pmin) + ' - ' + fmt(e.pmax) + ' ج.م';
   if (e.pmin != null) return fmt(e.pmin) + ' ج.م';
   if (e.status === 'موقوف') return 'موقوف' + (e.oldPrice != null ? ` <s class="old">كان ${fmt(e.oldPrice)} ج.م</s>` : '');
@@ -371,12 +371,12 @@ function suggestPrice(g){
   });
   if (!best) return null;
   const b = best.price, m = b < 500 ? 3 : (b <= 2000 ? 2.5 : 2);
-  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code};
+  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code, old: !!best.price_old};
 }
 function suggestBlock(g){
   const sp = suggestPrice(g);
   if (!sp) return '';
-  const det = [pair('على أساس', sp.lab + ' ' + fmt(sp.base) + ' ج.م × ' + sp.mult)];
+  const det = [pair('على أساس', sp.lab + ' ' + fmt(sp.base) + ' ج.م' + (sp.old ? ' (سعر قديم)' : '') + ' × ' + sp.mult)];
   if (sp.code) det.push(pair('كود', sp.code));
   return `<div class="oref sugg"><div class="orow">
       <div class="olabel">سعر مقترح لأورنج (بدون خصم)</div>
@@ -422,7 +422,7 @@ function card(g){
     const ed = S.listEdition[best.lab + '|' + best.list] || '';
     return Object.assign({lab: best.lab, price: best.price, code, sample, tat, page: best.page,
       ed, cat: best.category||'', status: best.status||null, desc: best.desc||'',
-      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'',
+      pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old,
       labnote: (S.labNote||{})[best.lab]||''}, extra||{});
   };
   byLab.forEach((rs, lab) => {
