@@ -349,8 +349,11 @@ function numLinks(str, kind){
     `<a class="tel" dir="ltr" href="${esc(telHref(n, kind))}"${kind==='whatsapp'?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`).join(' · ');
 }
 /* WhatsApp button with a ready price question about this exact test */
+/* labs that get the WhatsApp ask-price button; add a lab's id here to turn it on */
+const WA_ASK_LABS = new Set(['spain', 'alborg']);
 function waNumber(lab){
-  if (!lab || !lab.contact || !['whatsapp','mobile'].includes(lab.contact_kind)) return '';
+  if (!lab || !WA_ASK_LABS.has(lab.id)) return '';
+  if (!lab.contact || !['whatsapp','mobile'].includes(lab.contact_kind)) return '';
   let d = String(lab.contact).split('/')[0].replace(/[^\d+]/g, '').replace(/^\+/, '');
   if (d.startsWith('0')) d = '2' + d;
   return /^20\d{10}$/.test(d) ? d : '';
