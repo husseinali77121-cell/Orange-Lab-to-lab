@@ -1,4 +1,4 @@
-const ASSET_V = '20261215e';  /* bump on every push (also in index.html) so browsers load the new files */
+const ASSET_V = '20261215f';  /* bump on every push (also in index.html) so browsers load the new files */
 'use strict';
 
 /* ---------- normalization ---------- */
