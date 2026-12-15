@@ -1,3 +1,4 @@
+const ASSET_V = '20261215a';  /* bump on every push (also in index.html) so browsers load the new files */
 'use strict';
 
 /* ---------- normalization ---------- */
@@ -39,11 +40,11 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 
 /* ---------- load ---------- */
 Promise.all([
-  fetch('data.json').then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
-  fetch('labs.json').then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
-  fetch('orange.json').then(r => r.ok ? r.json() : []).catch(() => []),
-  fetch('abbreviations.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('titles.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  fetch('data.json?v=' + ASSET_V).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('labs.json?v=' + ASSET_V).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('orange.json?v=' + ASSET_V).then(r => r.ok ? r.json() : []).catch(() => []),
+  fetch('abbreviations.json?v=' + ASSET_V).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('titles.json?v=' + ASSET_V).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ]).then(([rows, labs, orange, abbr, titles]) => {
   S.rows = rows; S.labs = labs; S.orange = orange || []; S.titles = titles || {};
   S.abbr = new Map();

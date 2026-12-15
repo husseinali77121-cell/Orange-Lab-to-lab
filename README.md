@@ -49,3 +49,6 @@
 - إسبانيا / SNB وMass Diagnostics: قوائم من غير أسعار، فكل تحليل عليهم بيظهر «يتم التواصل مع المعمل» ورقم المعمل. أسماء SNB مترجمة من الإسباني، والاسم الأصلي محفوظ في البحث.
 - Hassan Health وGenerations Genetics: تحت كل تحليل سطر وصف قصير بالعربي. أسعار Hassan Health غير شاملة الضريبة 14%.
 - ترتيب البحث: الاختصار أو الكود الأول، بعده الاسم بالإنجليزي (كامل أو جزء)، وبعده العربي.
+
+## Updating
+On every push bump the version in `index.html` (style.css?v=, app.js?v=) and `ASSET_V` in `app.js`, so phones load the new files instead of the cached ones.
