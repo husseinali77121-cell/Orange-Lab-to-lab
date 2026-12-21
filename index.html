@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أورنج لاب | دليل أسعار التحاليل</title>
+<meta name="description" content="ابحث عن التحاليل وقارن أسعار المعامل والعينات ومدة ظهور النتائج">
+<link rel="stylesheet" href="style.css?v=20261221c">
+</head>
+<body class="locked">
+<header class="site">
+  <div class="wrap bar">
+    <button class="brand" id="brand" type="button" aria-label="أورنج لاب">
+      <span class="logo" id="brandlogo"><i></i></span>
+      <span class="brandtext">أورنج <b>لاب</b><small>ORANGE LAB</small></span>
+    </button>
+    <nav id="nav" aria-label="الأقسام">
+      <button type="button" data-view="all" class="active"><span class="ni" id="ni-all"></span>دليل التحاليل</button>
+      <button type="button" data-view="own"><span class="ni" id="ni-own"></span>قائمة أورنج</button>
+      <button type="button" data-view="labs"><span class="ni" id="ni-labs"></span>المعامل</button>
+    </nav>
+    <button class="favorite" id="favbtn" type="button"><span class="ni" id="ni-fav"></span>المفضلة<span id="favn">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="art" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 id="h1">دليل أسعار <span>التحاليل</span></h1>
+      <p id="herop">ابحث عن أي تحليل وقارن الأسعار بين المعامل في مكان واحد</p>
+      <form id="searchform" role="search">
+        <span class="si" id="si-search"></span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+               aria-label="بحث" placeholder="ابحث باسم التحليل، الاختصار أو الكود...">
+        <button id="clear" class="clear" type="button" aria-label="مسح البحث" hidden></button>
+        <button class="submit" type="submit">بحث</button>
+      </form>
+      <div class="quick" id="quick"><span>الأكثر بحثًا:</span></div>
+      <p id="sub" class="sub">جارٍ التحميل…</p>
+    </div>
+  </div>
+
+  <div class="tools">
+    <div class="title"><h2 id="viewtitle">جميع التحاليل</h2><span id="viewcount">0</span></div>
+    <div class="chips" id="labs" aria-label="تصفية بالمعمل"></div>
+    <div class="controls">
+      <label class="sortwrap">
+        <span class="ci" id="ci-sort"></span>
+        <select id="sort" aria-label="ترتيب النتائج">
+          <option value="">الأكثر شيوعًا</option>
+          <option value="low">الأقل سعرًا بأورنج</option>
+          <option value="labs">الأكثر توفرًا</option>
+          <option value="az">الاسم A-Z</option>
+        </select>
+        <span class="cd" id="cd-sort"></span>
+      </label>
+      <div class="switch" role="group" aria-label="طريقة العرض">
+        <button id="gridbtn" type="button" class="on" aria-label="بطاقات"></button>
+        <button id="listbtn" type="button" aria-label="قائمة"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+  <section id="results" class="grid"></section>
+  <section id="labinfo" class="labinfo" hidden></section>
+  <div id="more" class="morewrap" hidden><button id="morebtn" class="more" type="button">عرض المزيد</button></div>
+</main>
+
+<footer class="wrap">
+  <p>الأسعار كما وردت في قوائم المعامل الرسمية، بالجنيه المصري. الأداة للاستخدام الداخلي فقط.</p>
+  <p id="foot"></p>
+</footer>
+
+<dialog id="modal" aria-label="تفاصيل التحليل">
+  <section>
+    <div class="modalHead no-print">
+      <div class="mhead-slot" id="mslot"></div>
+      <button class="close" id="closebtn" type="button" aria-label="إغلاق"></button>
+    </div>
+    <div class="sheetbar no-print">
+      <button id="printbtn" class="btnprint" type="button">طباعة البطاقة</button>
+      <button id="favbtn2" class="btnsave" type="button">حفظ في المفضلة</button>
+    </div>
+    <div id="sheet" class="print-sheet"></div>
+  </section>
+</dialog>
+
+<div id="unlock" class="unlock" hidden>
+  <form id="unlockform" class="unlockbox" autocomplete="on">
+    <span class="logo" id="unlocklogo"></span>
+    <h2>أسعار معامل أورنج لاب</h2>
+    <p>الصفحة محمية بكلمة مرور. الأسعار مشفّرة في الملفات المنشورة، وتُفتح في ذاكرة المتصفح فقط.</p>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="كلمة المرور"
+           aria-label="كلمة المرور" required>
+    <button id="unlockgo" class="unlockbtn" type="submit">فتح</button>
+    <p id="unlockerr" class="unlockerr" hidden></p>
+    <small>تُقفل الأسعار عند إغلاق التبويب، ويُطلب منك إدخال الكلمة مرة أخرى.</small>
+  </form>
+</div>
+
+<noscript><p class="warn">هذه الصفحة تحتاج تشغيل JavaScript.</p></noscript>
+<script src="app.js?v=20261221c"></script>
+</body>
+</html>
