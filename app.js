@@ -1,5 +1,5 @@
 'use strict';
-const ASSET_V = '20261221c';
+const ASSET_V = '20261224a';
 
 /* ---------- icons (lucide, inlined) ---------- */
 const ICONS = {"flask-conical":[["path",{"d":"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"}],["path",{"d":"M6.453 15h11.094"}],["path",{"d":"M8.5 2h7"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"building-complex":[["path",{"d":"M10 12h4"}],["path",{"d":"M10 8h4"}],["path",{"d":"M14 21v-3a2 2 0 0 0-4 0v3"}],["path",{"d":"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"}],["path",{"d":"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"heart":[["path",{"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}]],"layout-grid":[["rect",{"width":"7","height":"7","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"14","rx":"1"}],["rect",{"width":"7","height":"7","x":"3","y":"14","rx":"1"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"arrow-down-wide-narrow":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M11 4h10"}],["path",{"d":"M11 8h7"}],["path",{"d":"M11 12h4"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"message-circle":[["path",{"d":"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"}]],"sliders-horizontal":[["path",{"d":"M10 5H3"}],["path",{"d":"M12 19H3"}],["path",{"d":"M14 3v4"}],["path",{"d":"M16 17v4"}],["path",{"d":"M21 12h-9"}],["path",{"d":"M21 19h-5"}],["path",{"d":"M21 5h-7"}],["path",{"d":"M8 10v4"}],["path",{"d":"M8 12H3"}]],"test-tube-diagonal":[["path",{"d":"M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01 2.83 2.83 0 0 1 0-4L17 3"}],["path",{"d":"m16 2 6 6"}],["path",{"d":"M12 16H4"}]],"droplets":[["path",{"d":"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"}],["path",{"d":"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"}]],"activity":[["path",{"d":"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"}]],"dna":[["path",{"d":"m10 16 1.5 1.5"}],["path",{"d":"m14 8-1.5-1.5"}],["path",{"d":"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"}],["path",{"d":"m16.5 10.5 1 1"}],["path",{"d":"m17 6-2.891-2.891"}],["path",{"d":"M2 15c6.667-6 13.333 0 20-6"}],["path",{"d":"m20 9 .891.891"}],["path",{"d":"M3.109 14.109 4 15"}],["path",{"d":"m6.5 12.5 1 1"}],["path",{"d":"m7 18 2.891 2.891"}],["path",{"d":"M9 22c1.798-1.998 2.518-3.995 2.807-5.993"}]],"sun":[["circle",{"cx":"12","cy":"12","r":"4"}],["path",{"d":"M12 2v2"}],["path",{"d":"M12 20v2"}],["path",{"d":"m4.93 4.93 1.41 1.41"}],["path",{"d":"m17.66 17.66 1.41 1.41"}],["path",{"d":"M2 12h2"}],["path",{"d":"M20 12h2"}],["path",{"d":"m6.34 17.66-1.41 1.41"}],["path",{"d":"m19.07 4.93-1.41 1.41"}]],"microscope":[["path",{"d":"M6 18h8"}],["path",{"d":"M3 22h18"}],["path",{"d":"M14 22a7 7 0 1 0 0-14h-1"}],["path",{"d":"M9 14h2"}],["path",{"d":"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"}],["path",{"d":"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"}]],"printer":[["path",{"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"}],["path",{"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"}],["rect",{"x":"6","y":"14","width":"12","height":"8","rx":"1"}]],"ban":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M4.929 4.929 19.07 19.071"}]]};
@@ -22,6 +22,7 @@ function stripDiacritics(s){
 }
 function norm(s){
   s = (s||'').normalize('NFKC');
+  s = s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));   // codes typed on an Arabic keyboard
   s = s.replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
        .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ـ/g,'');
   s = s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
@@ -90,15 +91,16 @@ function start({ data: rows, labs, orange, abbreviations: abbr, titles }) {
   S.labNote = {};
   labs.forEach(l => { if (l.note) S.labNote[l.name_ar] = l.note; });
 
-  try { S.fav = new Set(JSON.parse(localStorage.getItem('ol-fav') || '[]')); } catch { S.fav = new Set(); }
-
   buildGroups();
+  loadFavourites();
   buildChips();
   const paid = labs.filter(l => l.rows > 0).length;
   $('sub').textContent = `${fmt(rows.length)} سطر سعر · ${fmt(S.groups.length)} تحليل · ${paid} معمل` +
     (S.orange.length ? ` · قائمة أورنج ${fmt(S.orange.length)} تحليل` : '');
   $('foot').textContent = 'تم بناء الملف من قوائم ' + paid + ' معمل. اللي من غير سعر: يتم التواصل مع المعمل.';
-  const m = decodeURIComponent(location.hash||'').match(/^#q=(.*)$/);
+  let hash = '';
+  try { hash = decodeURIComponent(location.hash || ''); } catch {}   // a cut link must not stop the page
+  const m = hash.match(/^#q=(.*)$/);
   if (m){ $('q').value = m[1]; S.q = m[1]; $('clear').hidden = false; }
   render();
 }
@@ -123,7 +125,24 @@ async function unlock(envelope, passphrase) {
   sessionStorage.setItem('ol-pass', passphrase);
   $('unlock').hidden = true;
   document.body.classList.remove('locked');
-  start(payload);
+  // Past this point the password was right: a fault in the data must not be called a wrong password.
+  try { start(payload); }
+  catch (error) { console.error(error); fatal('كلمة المرور صحيحة، بس فيه مشكلة في بيانات الأسعار نفسها.'); }
+}
+
+/* Favourites used to be stored by position in the list (k12, r40), so the next price update would have
+   turned them into other tests. They are stored by the test itself now; the old ones are converted once. */
+function loadFavourites(){
+  try {
+    const saved = localStorage.getItem('ol-fav2');
+    if (saved) { S.fav = new Set(JSON.parse(saved)); return; }
+    const byOld = new Map(S.groups.map(g => [g.oldId, g.id]));
+    S.fav = new Set(JSON.parse(localStorage.getItem('ol-fav') || '[]').map(id => byOld.get(id)).filter(Boolean));
+    saveFavourites();
+  } catch { S.fav = new Set(); }
+}
+function saveFavourites(){
+  try { localStorage.setItem('ol-fav2', JSON.stringify([...S.fav])); } catch {}
 }
 
 (async function boot() {
@@ -166,15 +185,16 @@ async function unlock(envelope, passphrase) {
 /* ---------- groups ---------- */
 function buildGroups(){
   const byKey = new Map();
-  const groups = [];
+  const groups = [], used = new Map();
+  const uniqueId = id => { const n = (used.get(id) || 0) + 1; used.set(id, n); return n > 1 ? id + '#' + n : id; };
   S.rows.forEach((row, i) => {
     const k = row.key;
     let g;
     if (k) {
       g = byKey.get(k);
-      if (!g) { g = {id:'k'+byKey.size, key:k, rows:[], names:new Map()}; byKey.set(k,g); groups.push(g); }
+      if (!g) { g = {oldId:'k'+byKey.size, id:'k:'+k, key:k, rows:[], names:new Map()}; byKey.set(k,g); groups.push(g); }
     } else {
-      g = {id:'r'+i, key:null, rows:[], names:new Map()};
+      g = {oldId:'r'+i, id:uniqueId('r:'+norm([row.lab, row.code, row.name].join(' '))), key:null, rows:[], names:new Map()};
       groups.push(g);
     }
     g.rows.push(row);
@@ -188,11 +208,11 @@ function buildGroups(){
     if (e.keys && e.keys.length) {
       e.keys.forEach(k => { if (!orangeByKey.has(k)) orangeByKey.set(k, []); orangeByKey.get(k).push(e); });
     } else {
-      groups.push({id:'o'+i, key:null, rows:[], names:new Map([[e.name,1]]), orangeOnly:true});
+      groups.push({oldId:'o'+i, id:uniqueId('o:'+norm(e.name)), key:null, rows:[], names:new Map([[e.name,1]]), orangeOnly:true, entry:e});
     }
   });
   groups.forEach(g => {
-    g.orange = g.orangeOnly ? [S.orange[+g.id.slice(1)]]
+    g.orange = g.orangeOnly ? [g.entry]
       : (g.key && orangeByKey.has(g.key) ? orangeByKey.get(g.key) : []);
   });
 
@@ -208,7 +228,6 @@ function buildGroups(){
     g.nameAr = (t && t.ar) || '';
     const parts = [best];
     const codes = [];
-    let minPrice = Infinity, priced = 0;
     g.rows.forEach(r => {
       if (!g.nameAr && r.name_ar) g.nameAr = r.name_ar;
       if (r.name && r.name !== best) parts.push(r.name);
@@ -216,10 +235,10 @@ function buildGroups(){
       if (r.code) codes.push(r.code);
       (r.aliases||[]).forEach(a => parts.push(a));
       if (r.key) parts.push(r.key);
-      if (r.price != null) { priced++; if (r.price < minPrice) minPrice = r.price; }
     });
     g.orange.forEach(e => { parts.push(e.name); if (g.orangeOnly && e.category) parts.push(e.category); });
-    g.minPrice = priced ? minPrice : null;
+    const low = lowestPartner(g);
+    g.minPrice = low ? low.price : null;
     g.nLabs = new Set(g.rows.map(r => r.lab)).size;
     g.codes = codes;
     const full = norm(parts.join(' '));
@@ -406,14 +425,23 @@ function orangeView(g){
   if (sp) return {label: 'سعر مقترح لأورنج', value: sp.price, kind: 'suggested', base: sp.base, mult: sp.mult};
   return {label: 'سعر أورنج لاب', value: null, kind: 'none'};
 }
-function minPartner(g){
-  let m = null;
+/* The cheapest price that can really be used: never from a lab that stopped the test (the details show it as
+   "موقوف"), and lab-to-lab prices before the prices some labs publish for the public. */
+function lowestPartner(g){
+  const stopped = new Set(g.rows.filter(r => r.status === 'موقوف').map(r => r.lab));
+  let best = null;
   g.rows.forEach(r => {
-    if (r.status === 'موقوف') return;
-    if (r.price == null || typeof r.price !== 'number' || r.price <= 0) return;
-    if (m === null || r.price < m) m = r.price;
+    if (stopped.has(r.lab) || typeof r.price !== 'number' || !(r.price > 0)) return;
+    const pub = CONSUMER_LABS.has(r.lab);
+    if (!best || (best.pub && !pub) || (best.pub === pub && r.price < best.price))
+      best = {price: r.price, pub, lab: r.lab, code: r.code, old: !!r.price_old, site: !!r.price_site};
   });
-  return m;
+  return best;
+}
+function minPartner(g){ const b = lowestPartner(g); return b ? b.price : null; }
+function minLabel(g){
+  const b = lowestPartner(g);
+  return 'أقل سعر معمل' + (!b ? '' : b.pub ? ' (سعر جمهور)' : b.old ? ' (سعر قديم)' : b.site ? ' (سعر موقع)' : '');
 }
 
 /* ---------- contact ---------- */
@@ -459,17 +487,10 @@ function contactHtml(lab){
 const CONSUMER_LABS = new Set(['Generations Genetics', 'معمل مصر', 'Hassan Health']);
 function suggestPrice(g){
   if ((g.orange || []).some(e => e.price != null)) return null;
-  let best = null;
-  const stopped = new Set(g.rows.filter(r => r.status === 'موقوف').map(r => r.lab));
-  g.rows.forEach(r => {
-    if (stopped.has(r.lab)) return;
-    if (r.price == null || typeof r.price !== 'number' || r.price <= 0) return;
-    if (CONSUMER_LABS.has(r.lab) || r.status === 'موقوف') return;
-    if (!best || r.price < best.price) best = r;
-  });
-  if (!best) return null;
+  const best = lowestPartner(g);
+  if (!best || best.pub) return null;
   const b = best.price, m = b < 500 ? 3 : (b <= 2000 ? 2.5 : 2);
-  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code, old: !!best.price_old, site: !!best.price_site};
+  return {price: Math.max(50, Math.round(b * m / 50) * 50), base: b, mult: m, lab: best.lab, code: best.code, old: best.old, site: best.site};
 }
 function pair(k, v){
   return `<span class="pair"><i class="k">${k}</i><b dir="ltr">${esc(v)}</b></span>`;
@@ -548,7 +569,7 @@ function card(g){
     </div>
     <div class="prices">
       <div><span>${p.label}</span><strong>${money(p.value)}</strong></div>
-      <div><span>أقل سعر معمل</span><strong>${money(min)}</strong></div>
+      <div><span>${minLabel(g)}</span><strong>${money(min)}</strong></div>
     </div>
     <div class="bottom">
       <span>${svg('building-complex', 17)}${labCountText(g.nLabs, g.rows.length)}</span>
@@ -640,10 +661,10 @@ function detailsHtml(g){
         <strong>${money(p.value)}</strong>
         ${diff ? `<small>${diff}</small>` : ''}
       </div>
-      <div class="sh-min"><span>أقل سعر معمل</span><strong>${money(min)}</strong></div>
+      <div class="sh-min"><span>${minLabel(g)}</span><strong>${money(min)}</strong></div>
     </div>
     ${orangeBlock(g)}
-    <h3 class="rowshead">${g.rows.length ? `أسعار المعامل (${g.nLabs})` : 'لا توجد أسعار للمعامل الشريكة'}</h3>
+    <h3 class="rowshead">${g.rows.length ? `أسعار المعامل (${entries.length}${entries.length < g.nLabs ? ' من ' + g.nLabs : ''})` : 'لا توجد أسعار للمعامل الشريكة'}</h3>
     ${body || '<p class="muted">لا توجد أسعار منشورة لهذا التحليل.</p>'}
     <p class="sheet-foot">الأسعار كما وردت في قوائم المعامل الرسمية · ${todayAr()} · للاستخدام الداخلي</p>`;
 }
@@ -799,8 +820,7 @@ $('favbtn').addEventListener('click', () => {
 
 function toggleFav(id){
   if (S.fav.has(id)) S.fav.delete(id); else S.fav.add(id);
-  try { localStorage.setItem('ol-fav', JSON.stringify([...S.fav])); } catch {}
-  const g = S.byId.get(id);
+  saveFavourites();
   if (S.open && S.open.id === id) $('favbtn2').textContent = S.fav.has(id) ? 'إزالة من المفضلة' : 'حفظ في المفضلة';
   render();
   if (S.open && S.open.id === id) $('mslot').scrollTop = 0;
