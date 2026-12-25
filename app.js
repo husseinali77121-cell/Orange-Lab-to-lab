@@ -1,5 +1,5 @@
 'use strict';
-const ASSET_V = '20261224a';
+const ASSET_V = '20261225a';
 
 /* ---------- icons (lucide, inlined) ---------- */
 const ICONS = {"flask-conical":[["path",{"d":"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"}],["path",{"d":"M6.453 15h11.094"}],["path",{"d":"M8.5 2h7"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"building-complex":[["path",{"d":"M10 12h4"}],["path",{"d":"M10 8h4"}],["path",{"d":"M14 21v-3a2 2 0 0 0-4 0v3"}],["path",{"d":"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"}],["path",{"d":"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"}]],"arrow-left":[["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]],"heart":[["path",{"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}]],"layout-grid":[["rect",{"width":"7","height":"7","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"7","x":"14","y":"14","rx":"1"}],["rect",{"width":"7","height":"7","x":"3","y":"14","rx":"1"}]],"list":[["path",{"d":"M3 5h.01"}],["path",{"d":"M3 12h.01"}],["path",{"d":"M3 19h.01"}],["path",{"d":"M8 5h13"}],["path",{"d":"M8 12h13"}],["path",{"d":"M8 19h13"}]],"arrow-down-wide-narrow":[["path",{"d":"m3 16 4 4 4-4"}],["path",{"d":"M7 20V4"}],["path",{"d":"M11 4h10"}],["path",{"d":"M11 8h7"}],["path",{"d":"M11 12h4"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"phone":[["path",{"d":"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"}]],"message-circle":[["path",{"d":"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"}]],"sliders-horizontal":[["path",{"d":"M10 5H3"}],["path",{"d":"M12 19H3"}],["path",{"d":"M14 3v4"}],["path",{"d":"M16 17v4"}],["path",{"d":"M21 12h-9"}],["path",{"d":"M21 19h-5"}],["path",{"d":"M21 5h-7"}],["path",{"d":"M8 10v4"}],["path",{"d":"M8 12H3"}]],"test-tube-diagonal":[["path",{"d":"M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01 2.83 2.83 0 0 1 0-4L17 3"}],["path",{"d":"m16 2 6 6"}],["path",{"d":"M12 16H4"}]],"droplets":[["path",{"d":"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"}],["path",{"d":"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"}]],"activity":[["path",{"d":"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"}]],"dna":[["path",{"d":"m10 16 1.5 1.5"}],["path",{"d":"m14 8-1.5-1.5"}],["path",{"d":"M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"}],["path",{"d":"m16.5 10.5 1 1"}],["path",{"d":"m17 6-2.891-2.891"}],["path",{"d":"M2 15c6.667-6 13.333 0 20-6"}],["path",{"d":"m20 9 .891.891"}],["path",{"d":"M3.109 14.109 4 15"}],["path",{"d":"m6.5 12.5 1 1"}],["path",{"d":"m7 18 2.891 2.891"}],["path",{"d":"M9 22c1.798-1.998 2.518-3.995 2.807-5.993"}]],"sun":[["circle",{"cx":"12","cy":"12","r":"4"}],["path",{"d":"M12 2v2"}],["path",{"d":"M12 20v2"}],["path",{"d":"m4.93 4.93 1.41 1.41"}],["path",{"d":"m17.66 17.66 1.41 1.41"}],["path",{"d":"M2 12h2"}],["path",{"d":"M20 12h2"}],["path",{"d":"m6.34 17.66-1.41 1.41"}],["path",{"d":"m19.07 4.93-1.41 1.41"}]],"microscope":[["path",{"d":"M6 18h8"}],["path",{"d":"M3 22h18"}],["path",{"d":"M14 22a7 7 0 1 0 0-14h-1"}],["path",{"d":"M9 14h2"}],["path",{"d":"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"}],["path",{"d":"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"}]],"printer":[["path",{"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"}],["path",{"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"}],["rect",{"x":"6","y":"14","width":"12","height":"8","rx":"1"}]],"ban":[["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M4.929 4.929 19.07 19.071"}]]};
@@ -120,6 +120,15 @@ function showUnlock(message) {
   setTimeout(() => $('pass').focus(), 50);
 }
 
+/* Only AES-GCM's own refusal means a wrong password. An old browser (no DecompressionStream) or a page
+   opened without https was also told "wrong password", so people kept retyping the right one. */
+function unlockError(error) {
+  if (!window.crypto || !crypto.subtle) return 'الصفحة لازم تتفتح من رابط https عشان الأسعار تتفك.';
+  if (typeof DecompressionStream === 'undefined') return 'المتصفح ده قديم ومش هيقدر يفتح الأسعار. حدّث المتصفح أو افتح الصفحة من Chrome حديث.';
+  if (error && error.name === 'OperationError') return 'كلمة المرور غير صحيحة.';
+  return 'الأسعار ماتفتحتش بسبب مشكلة في الملف، مش بسبب كلمة المرور. جرّب تحدّث الصفحة.';
+}
+
 async function unlock(envelope, passphrase) {
   const payload = await decryptCatalogue(envelope, passphrase);
   sessionStorage.setItem('ol-pass', passphrase);
@@ -172,10 +181,11 @@ function saveFavourites(){
     $('unlockerr').hidden = true;
     try {
       await unlock(envelope, passphrase);
-    } catch {
+    } catch (error) {
+      console.error(error);
       sessionStorage.removeItem('ol-pass');
       $('unlockgo').disabled = false;
-      $('unlockerr').textContent = 'كلمة المرور غير صحيحة.';
+      $('unlockerr').textContent = unlockError(error);
       $('unlockerr').hidden = false;
       $('pass').select();
     }
@@ -289,12 +299,10 @@ function buildChips(){
     const b = e.target.closest('.chip');
     if (!b) return;
     S.lab = b.dataset.lab; S.shown = S.page;
-    [...nav.children].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
     b.scrollIntoView({block:'nearest', inline:'center'});
     render();
     window.scrollTo({top:0, behavior:'smooth'});
   });
-  nav.children[0].setAttribute('aria-pressed','true');
 }
 
 /* ---------- search ---------- */
@@ -593,7 +601,7 @@ function entriesFor(g){
     const sample = best.sample || rs.map(r=>r.sample).find(Boolean) || '';
     const tat = best.tat || rs.map(r=>r.tat).find(Boolean) || '';
     const ed = S.listEdition[best.lab + '|' + best.list] || '';
-    return Object.assign({lab: best.lab, price: best.price, code, sample, tat, page: best.page,
+    return Object.assign({lab: best.lab, price: best.price > 0 ? best.price : null, code, sample, tat, page: best.page,
       ed, cat: best.category||'', status: best.status||null, desc: best.desc||'',
       pmin: best.price_min, pmax: best.price_max, pnote: best.price_note||'', pold: !!best.price_old, psite: !!best.price_site,
       tname: best.name||'', eur: best.price_eur || rs.map(r=>r.price_eur).find(Boolean) || '',
@@ -601,7 +609,7 @@ function entriesFor(g){
   };
   byLab.forEach((rs, lab) => {
     // suspended test: one line, badge only, no price; an available priced row wins
-    const priced = rs.filter(r => r.price != null).sort((a,b) => a.price - b.price);
+    const priced = rs.filter(r => r.price > 0).sort((a,b) => a.price - b.price);
     if (rs.some(r => r.status === 'موقوف'))
       entries.push(mk(rs.find(r => r.status === 'موقوف'), rs, {status:'موقوف', price:null, pmin:null, pmax:null, pnote:'', ed:'',
         oldPrice: priced.length ? priced[0].price : null}));
@@ -702,6 +710,8 @@ function emptyHtml(text, withButton){
 }
 
 function render(){
+  // one place for the lab buttons: going home cleared the filter but left the old lab marked
+  [...$('labs').children].forEach(c => c.setAttribute('aria-pressed', String((c.dataset.lab || '') === S.lab)));
   const isLabs = S.view === 'labs';
   const paid = S.labs.filter(l => l.rows > 0).length;
   [...document.querySelectorAll('#nav button')].forEach(b => b.classList.toggle('active', b.dataset.view === S.view));
@@ -809,7 +819,6 @@ $('nav').addEventListener('click', e => {
   if (!b) return;
   S.view = b.dataset.view; S.q = ''; S.lab = ''; S.sort = ''; S.shown = S.page;
   $('q').value = ''; $('clear').hidden = true; $('sort').value = '';
-  [...$('labs').children].forEach((c, i) => c.setAttribute('aria-pressed', String(i === 0)));
   render();
   window.scrollTo({top:0, behavior:'smooth'});
 });
@@ -821,7 +830,10 @@ $('favbtn').addEventListener('click', () => {
 function toggleFav(id){
   if (S.fav.has(id)) S.fav.delete(id); else S.fav.add(id);
   saveFavourites();
-  if (S.open && S.open.id === id) $('favbtn2').textContent = S.fav.has(id) ? 'إزالة من المفضلة' : 'حفظ في المفضلة';
+  if (S.open && S.open.id === id) {
+    $('favbtn2').textContent = S.fav.has(id) ? 'إزالة من المفضلة' : 'حفظ في المفضلة';
+    $('favbtn2').classList.toggle('saved', S.fav.has(id));
+  }
   render();
   if (S.open && S.open.id === id) $('mslot').scrollTop = 0;
 }
@@ -832,7 +844,6 @@ $('results').addEventListener('click', e => {
   const labOpen = e.target.closest('[data-lab-open]');
   if (labOpen){
     S.lab = labOpen.dataset.labOpen; S.view = 'all'; S.shown = S.page;
-    [...$('labs').children].forEach(c => c.setAttribute('aria-pressed', String(c.dataset.lab === S.lab)));
     render(); window.scrollTo({top:0, behavior:'smooth'}); return;
   }
   if (e.target.closest('[data-reset]')){
