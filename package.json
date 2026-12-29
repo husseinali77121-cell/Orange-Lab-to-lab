@@ -1,0 +1,7 @@
+{
+  "name": "orange-lab-to-lab",
+  "private": true,
+  "description": "Tests for the price directory. The site itself needs no install and no build.",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

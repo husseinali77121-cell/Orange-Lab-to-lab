@@ -6,7 +6,7 @@
 <title>أورنج لاب | دليل أسعار التحاليل</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="ابحث عن التحاليل وقارن أسعار المعامل والعينات ومدة ظهور النتائج">
-<link rel="stylesheet" href="style.css?v=20261225a">
+<link rel="stylesheet" href="style.css?v=20261229a">
 </head>
 <body class="locked">
 <header class="site">
@@ -21,6 +21,7 @@
       <button type="button" data-view="labs"><span class="ni" id="ni-labs"></span>المعامل</button>
     </nav>
     <button class="favorite" id="favbtn" type="button"><span class="ni" id="ni-fav"></span>المفضلة<span id="favn">0</span></button>
+    <button class="lockbtn" id="lockbtn" type="button" aria-label="قفل الأسعار" title="قفل الأسعار" hidden></button>
   </div>
 </header>
 
@@ -49,9 +50,9 @@
       <label class="sortwrap">
         <span class="ci" id="ci-sort"></span>
         <select id="sort" aria-label="ترتيب النتائج">
-          <option value="">الأكثر شيوعًا</option>
-          <option value="low">الأقل سعرًا بأورنج</option>
-          <option value="labs">الأكثر توفرًا</option>
+          <option value="">الأكثر توفرًا في المعامل</option>
+          <option value="lab">الأقل سعرًا عند المعامل</option>
+          <option value="low">الأقل سعرًا في قائمة أورنج</option>
           <option value="az">الاسم A-Z</option>
         </select>
         <span class="cd" id="cd-sort"></span>
@@ -97,11 +98,12 @@
            aria-label="كلمة المرور" required>
     <button id="unlockgo" class="unlockbtn" type="submit">فتح</button>
     <p id="unlockerr" class="unlockerr" hidden></p>
-    <small>تُقفل الأسعار عند إغلاق التبويب، ويُطلب منك إدخال الكلمة مرة أخرى.</small>
+    <small>الأسعار بتتقفل لما تقفل التبويب، أو تدوس زرار القفل، أو تسيب الصفحة 20 دقيقة.</small>
   </form>
 </div>
 
 <noscript><p class="warn">هذه الصفحة تحتاج تشغيل JavaScript.</p></noscript>
-<script src="app.js?v=20261225a"></script>
+<script src="merge.js?v=20261229a"></script>
+<script src="app.js?v=20261229a"></script>
 </body>
 </html>

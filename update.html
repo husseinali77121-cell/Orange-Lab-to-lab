@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أورنج لاب | تحديث الأسعار</title>
+<link rel="stylesheet" href="style.css?v=20261229a">
+<style>
+main{padding:22px 0 60px;max-width:760px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px}
+.step h2{font-size:18px;margin:0 0 6px}
+.step p{margin:6px 0;font-size:14px;color:#475569}
+.step input{font:inherit;font-size:16px;border:1px solid #dfe5ec;border-radius:10px;padding:9px 12px;width:100%;margin:6px 0}
+.step button{background:var(--orange);color:#fff;border-radius:11px;padding:11px 16px;font-weight:800;margin:6px 0 0 8px}
+.step button.alt{background:#fff;color:#334155;border:1px solid #dfe5ec}
+.step button:disabled{opacity:.45;cursor:not-allowed}
+.say{white-space:pre-line;font-size:14px;border-radius:11px;padding:10px 14px;margin:10px 0 0;background:#f1f5f9}
+.say.bad{background:#fee2e2;color:#9f1239}.say.good{background:#ecfdf5;color:#065f46}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>تحديث الأسعار</h1>
+  <p>كل حاجة هنا بتحصل على جهازك. الأسعار والباسورد ما بيتبعتوش لأي مكان.</p>
+  <section class="step"><h2>1. افتح الأسعار الحالية</h2>
+    <form id="openform"><input id="pass" type="password" autocomplete="current-password" aria-label="كلمة المرور الحالية" placeholder="كلمة المرور الحالية" required><button>افتح</button></form>
+    <div id="s1" class="say" hidden></div></section>
+  <section class="step"><h2>2. نزّل نسخة مقروءة</h2>
+    <p>دي النسخة اللي بتتعدّل فيها الأسعار. احفظها في مكان آمن، وما ترفعهاش على GitHub: الأسعار فيها ظاهرة.</p>
+    <button id="down" disabled>نزّل نسخة الأسعار</button><button id="report" class="alt" disabled>تقرير البطاقات (من غير أسعار)</button></section>
+  <section class="step"><h2>3. اختار النسخة بعد التعديل</h2>
+    <input id="file" type="file" accept=".json,application/json" aria-label="ملف الأسعار بعد التعديل" disabled>
+    <div id="s3" class="say" hidden></div></section>
+  <section class="step"><h2>4. اقفلها ونزّلها</h2>
+    <p>سيب الخانتين فاضيتين لو عايز نفس الباسورد.</p>
+    <input id="new1" type="password" autocomplete="new-password" aria-label="باسورد جديد" placeholder="باسورد جديد (اختياري)">
+    <input id="new2" type="password" autocomplete="new-password" aria-label="الباسورد الجديد تاني" placeholder="الباسورد الجديد تاني">
+    <button id="save" disabled>نزّل catalog.enc</button>
+    <div id="s4" class="say" hidden></div>
+    <p>بعدها ارفع الملف ده على GitHub مكان <bdi>catalog.enc</bdi> القديم.</p></section>
+</main>
+<script src="merge.js?v=20261229a"></script>
+<script src="update.js?v=20261229a"></script>
+</body>
+</html>

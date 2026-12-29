@@ -10,12 +10,35 @@ page, the script, the stylesheet and the ciphertext are all that is published.
 ## Files
 
 - `index.html` - the page and the unlock screen.
-- `app.js` - search, grouping, cards, the detail card and printing.
+- `app.js` - search, cards, the detail card, printing, the lock.
+- `merge.js` - which names are one test. Every laboratory writes a test its own way; this file reduces a name to
+  what is measured, so one test is one card. It also takes wrong expansions of an abbreviation off a row (SMA is
+  spinal muscular atrophy; ASMA is an antibody; the SMA (Actin) stain is pathology).
+- `update.html`, `update.js` - the price update, done in the browser on the owner's device.
 - `style.css` - the design, including the print layout.
 - `catalog.enc` - the catalogue: AES-256-GCM over gzip, key from PBKDF2-SHA256 at
-  310,000 rounds with a fresh salt and IV on every build.
+  310,000 rounds with a fresh salt and IV on every build. `built` is the date of the prices.
 - `cairo-arabic.woff2`, `cairo-latin.woff2` - the typeface, served from here so
   the page makes no request to any outside service.
+- `tests/` - run with `npm install` then `npm test`. They use an invented catalogue.
+
+## Rules of the card
+
+- One test is one card with every laboratory on it, the cheapest first. A price is always shown with the code, sample
+  and time of its own row; a laboratory that lists two forms (titre, quantitative...) gets two lines.
+- Never joined: free and total, IgG and IgM, qualitative and quantitative PCR, rapid and laboratory tests, serum and
+  urine, AM and PM, activity and antigen. When in doubt the tests stay apart.
+- To join or part a name, add it to `merge.js` **and** to `tests/merge.test.js`.
+- Public prices, old prices and lists two years old or more are marked, and public prices never set the lowest price
+  when a lab-to-lab price exists.
+
+## Updating the prices
+
+Open `update.html` on the site: open the catalogue with the passphrase, download the readable copy, edit it, choose the
+edited file. The page refuses a broken file, says how many prices changed and points at strange ones, then gives a new
+`catalog.enc` to upload over the old one. **The readable copy is private: keep a backup of it somewhere safe and never
+put it in this repository** (`.gitignore` refuses it). Without that copy and without the passphrase the prices cannot be
+recovered. The euro rate can be set in the same file: `"settings": {"eur_rate": 58.52, "eur_date": "2026-12-15"}`.
 
 ## What this protection is, and is not
 
@@ -25,11 +48,10 @@ and a static site cannot tell one reader from another - there are no per-user
 accounts, no audit of who looked, and no way to revoke one person's access except by
 changing the passphrase for everybody.
 
+The passphrase is not kept by the page. For the open tab only, the derived key is kept so a reload does not ask again;
+the lock button or 20 minutes without use removes it.
+
 ## Changing the passphrase
 
-The plaintext catalogue is deliberately not in this repository, so the only way to
-change the passphrase is to re-encrypt the existing ciphertext with a new key: decrypt
-`catalog.enc` with the current passphrase, encrypt the same payload again with the new
-one (fresh salt and IV), and only publish the result after it decrypts back to the
-identical catalogue. Keep both passphrases in files or the environment, never in this
-repository.
+In `update.html`, step 4 takes a new passphrase. The old `catalog.enc` stays in the public git history, so whoever knows
+the old passphrase can still open the old prices: a new passphrase protects new prices only.

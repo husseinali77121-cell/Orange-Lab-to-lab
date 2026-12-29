@@ -1,0 +1,9 @@
+node_modules/
+# readable prices never belong in this public repository
+*PRIVATE*
+data.json
+orange.json
+labs.json
+titles.json
+abbreviations.json
+cards-names-only.txt
