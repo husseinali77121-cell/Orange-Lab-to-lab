@@ -79,9 +79,9 @@ test('near names are never mixed with the answer', async () => {
   p.search('anti ccp'); assert.match(p.$('status').textContent, /مفيش تحليل بالاسم ده بالظبط/);
   assert.deepEqual(p.search('ca 19.9'), ['CA 19.9']);
   assert.deepEqual(p.search('cbc'), ['CBC']);
+  p.w.document.querySelector('[data-fold="others"]').click(); assert.equal(p.cards().length, 2);
   assert.deepEqual(p.search('tpo'), ['Anti TPO']); assert.deepEqual(p.search('ca'), ['CA 125', 'CA 19.9']);   // short words match whole words only
   p.search('tt'); assert.match(p.$('status').textContent, /بالاسم ده بالظبط/);
-  p.w.document.querySelector('[data-fold="others"]').click(); assert.equal(p.cards().length, 2);
 });
 
 test('what Orange Lab sells is never put aside, whatever it is', async () => {
