@@ -48,6 +48,12 @@ test('serum and urine under one catalogue key are parted', async () => {
   assert.equal(p.details('Glucose in urine').g.minPrice, 10);
 });
 
+test('an Orange urine price does not land on the blood card', async () => {
+  const p = await open([row('ألفا', 'Albumin', 30), row('بيتا', 'Albumin in urine', 50)], {orange:[{name:'Albumin (ALB)', price:100, keys:['albumin']}, {name:'Albumin (Urine)', price:120, keys:['albumin']}]});
+  assert.equal(p.app.orangeView(p.details('Albumin').g).value, 100); assert.equal(p.app.orangeView(p.details('Albumin').g).high, null);
+  assert.equal(p.app.orangeView(p.details('Albumin in urine').g).value, 120);
+});
+
 test('several Orange prices show as a range, and Orange lands on the right card', async () => {
   const p = await open([row('ألفا', 'CRP', 40, {key:'crp'}), row('بيتا', 'ASMA ( IF )', 100)], {orange:[
     {name:'CRP Latex', price:200, keys:['crp']}, {name:'CRP Quantitative', price:500, keys:['crp']}, {name:'Anti-Smooth muscle Abs (ASMA)', price:800, keys:[]}, {name:'Free one', price:0, keys:[]}]});

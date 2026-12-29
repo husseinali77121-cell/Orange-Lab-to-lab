@@ -281,8 +281,9 @@ const OLMerge = (function(){
   }
   /* What must never share a card even when the catalogue put it under one key: the sample, the time of the sample,
      PCR against serology, qualitative against quantitative PCR, and rows that are not a patient's test. */
-  const SAMPLE = /^(urine|24h|csf|stool|semen|saliva|ascitic|pleural|synovial|pericardial|amniotic|fluid|sweat|hair|cervical|water|food|milk|bloodculture|tissue|paraffin|marrow|nasal|vaginal)$/;
+  const SAMPLE = /^(urine|24h|csf|stool|semen|saliva|ascitic|pleural|synovial|pericardial|amniotic|fluid|sweat|hair|cervical|water|food|milk|bloodculture|rbc|tissue|paraffin|marrow|nasal|vaginal)$/;
   const TIME = /^(am|pm|postprandial|peak|trough|h\d+(p5)?)$/;
+  const sample = apart => apart.split(' ').filter(w => SAMPLE.test(w) || TIME.test(w)).join(' ');
   function apart(t){
     const p = t.includes('pcr');
     return t.filter(w => SAMPLE.test(w) || TIME.test(w) || w === 'pcr' || w === 'vet' || w === 'totalplusfree' || w === 'ratio' || w === 'avidity' || w === 'qualitativehcg' || /^(rapid|alpha|beta|gamma|kappa|lambda|free|direct|indirect|activity|inhibitor|electrophoresis|culture|reverse|uptake|index|clearance|ig[gmaed]\\d?|[a-e]|[i]{1,3}|highsens|ionized|isoenzymes?|class|panel|profile)$/.test(w) || (p && /^(qualitative|quantitative|genotyping)$/.test(w))).join(' ');
@@ -313,6 +314,6 @@ const OLMerge = (function(){
     cards.forEach((_, i) => { const r = find(i); if (!out.has(r)) out.set(r, []); out.get(r).push(i); });
     return [...out.values()];
   }
-  return {norm, read, join, kind, aliases, MEANINGS, NAMES, NOTES};
+  return {norm, read, join, kind, sample, aliases, MEANINGS, NAMES, NOTES};
 })();
 if (typeof module !== 'undefined') module.exports = OLMerge;

@@ -309,8 +309,9 @@ function buildGroups(){
     e.idx = i;
     const info = read(e.name || ''), seen = new Set();
     (e.keys || []).forEach(k => {
-      const list = byKey.get(k) || [];
-      const g = list.find(x => x.apart === info.apart && !x.kind) || (list.length === 1 ? list[0] : list.find(x => x.id === 'k:' + k));
+      // Orange's urine price never lands on the blood card, even when the catalogue tied it to that key
+      const list = (byKey.get(k) || []).filter(x => OLMerge.sample(x.apart) === OLMerge.sample(info.apart));
+      const g = list.find(x => x.apart === info.apart && !x.kind) || list.find(x => x.id === 'k:' + k) || list[0];
       if (g && !seen.has(g)) { seen.add(g); g.orange.push(e); }
     });
     if (!seen.size) cards.push({id: uniqueId('o:' + norm(e.name)), oldIds: ['o' + i], key: null, apart: info.apart, kind: info.kind,
