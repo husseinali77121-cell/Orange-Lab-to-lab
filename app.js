@@ -471,8 +471,9 @@ function poolForView(){
   return pool;
 }
 
-function searchGroups(pool){
-  const raw = S.q.trim();
+function searchGroups(pool, q = S.q){
+  const raw = q.trim(), kind = OLMerge.kindAsked(raw);
+  if (kind) return ofKind(searchGroups(pool, kind.rest), kind.type);
   // "تحليل SMA" and "SMA test" ask for SMA
   const qn = norm(raw).replace(/^(?:تحليل|تحاليل|اختبار|فحص) (?=.)| tests?$/g, '');
   if (!qn) {
@@ -557,7 +558,7 @@ function searchGroups(pool){
     loose.sort((a,b) => b.score - a.score);
     return {list: loose.filter(x => !x.g.side).slice(0,6), near: [], others: [], fuzzy:true};
   }
-  const said = meant.length ? {n: meant.length, many: new Set(meant.map(g => g.base)).size > 1, name: meant[0].name} : null;
+  const said = meant.length ? {n: meant.length, many: new Set(meant.map(g => g.base)).size > 1, name: meant[0].name, bases: meant.map(g => g.base)} : null;
   const own = hits.filter(x => !x.g.side);
   let list = own.filter(x => x.ok), near = own.filter(x => !x.ok), others = hits.filter(x => x.g.side && x.ok);
   if (list.length || others.length) {
@@ -565,6 +566,17 @@ function searchGroups(pool){
     return {list, near: near.slice(0, 30), others, said, fuzzy:false};
   }
   return {list: near.slice(0, 12), near: [], others: [], fuzzy:true};
+}
+
+/* "hbsag كمي": the quantitative cards of what was found. With none, the cards that do not say their kind stay; the other kind never does. */
+function ofKind(r, type){
+  const typed = g => g.type || OLMerge.MEANS[g.base] || '';
+  // behind an everyday word ("سكر كمي") only the tests it means count, not every name that holds the word
+  const is = x => typed(x.g).includes(type) && (!r.said || r.said.bases.includes(x.g.base)), open = x => !typed(x.g);
+  if (r.fuzzy || !r.list.some(x => is(x) || open(x))) return r;
+  const list = r.list.some(is) ? r.list.filter(is) : r.list.filter(open), left = new Set(list);
+  return {...r, list, near: [...r.list.filter(x => !left.has(x) && open(x)), ...r.near.filter(x => is(x) || open(x))].slice(0, 30), others: r.others.filter(x => is(x) || open(x)),
+    said: r.said && {...r.said, n: list.length, many: new Set(list.map(x => x.g.base)).size > 1, name: list[0].g.name}};
 }
 
 /* The cards of the tests an everyday word means, in the order of the list; one test's cards by how many labs do it. */
