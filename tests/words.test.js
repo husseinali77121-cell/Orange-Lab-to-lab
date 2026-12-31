@@ -66,3 +66,29 @@ test('the search words are made after the cards are shown, not before', async ()
   for (let i = 0; i < 100 && p.app.S.groups.some(g => !g.search); i++) await p.wait(20);
   assert.ok(p.app.S.groups.every(g => g.search));
 });
+
+test('a culture is found by its sample, and a heart, hormone or protein test by its Arabic name', async () => {
+  const names = ['Urine C/S', 'Stool C/S', 'Sputum C/S', 'Sputum Examination', 'Throat Swab Culture', 'Throat Swab Culture For Staphylococcus Aureus', 'CSF C/S', 'Ascitic fluid C/S', 'Blood Culture', 'Wound Culture and Sensitivity', 'Semen C/S', 'Semen Analysis', 'Stool Analysis',
+    'Vaginal Discharge Culture and sensitivity', 'Fungus Culture', 'T.B Culture', 'Troponin I', 'Troponin I Rapid Test (Qualitative)', 'Troponin T (hs)', 'E2 (Estradiol)', 'Estrogen ( Er receptors )', 'Renin', 'BUN', 'Myoglobin', 'Haemoglobin A1C', 'Progesterone', 'Ammonia', 'Blood Urea', 'Procalcitonin', 'Protein', 'Calcium'];
+  const p = await open(names.map((t, i) => row(['ألفا', 'بيتا', 'جاما'][i % 3], t, 100 + i)));
+  const first = {'مزرعة براز': 'Stool C/S', 'مزرعه البراز': 'Stool C/S', 'مزرعة بول': 'Urine C/S', 'مزرعة وحساسية بول': 'Urine C/S', 'مزرعة بول وحساسية': 'Urine C/S', 'مزرعة حلق': 'Throat Swab Culture', 'مسحة من الحلق': 'Throat Swab Culture',
+    'مزرعة بلغم': 'Sputum C/S', 'مزرعة دم': 'Blood Culture', 'مزرعة جرح': 'Wound Culture and Sensitivity', 'مزرعة سائل منوي': 'Semen C/S', 'مزرعة سائل النخاع': 'CSF C/S', 'مزرعة استسقاء': 'Ascitic fluid C/S', 'مزرعة مهبلية': 'Vaginal Discharge Culture and sensitivity',
+    'مزرعة فطريات': 'Fungus Culture', 'مزرعة درن': 'T.B Culture', 'بلغم': 'Sputum Examination', 'تروبونين': 'Troponin I', 'التروبونين': 'Troponin I', 'استروجين': 'E2 (Estradiol)', 'هرمون الاستروجين': 'E2 (Estradiol)', 'ميوجلوبين': 'Myoglobin',
+    'هرمون البروجسترون': 'Progesterone', 'أمونيا': 'Ammonia', 'بروكالسيتونين': 'Procalcitonin', 'براز': 'Stool Analysis', 'سائل منوي': 'Semen Analysis'};
+  for (const [q, want] of Object.entries(first)) assert.equal(find(p, q)[0], want, `${q}: ${find(p, q).slice(0, 3)}`);
+  assert.deepEqual(find(p, 'مزرعة براز'), ['Stool C/S']);                                 // not every other culture with it
+  assert.equal(find(p, 'مزرعة حلق').length, 2);
+  assert.deepEqual(find(p, 'تروبونين').sort(), ['Troponin I', 'Troponin I Rapid Test (Qualitative)', 'Troponin T (hs)']); assert.match(p.$('status').textContent, /راجع المطلوب/);
+  assert.ok(!find(p, 'استروجين').some(n => /receptor/.test(n)));                          // a tissue stain, not the hormone
+});
+
+test('"كمي" and "نوعي" after a name bring that kind, and never the other one', async () => {
+  const p = await open([row('ألفا', 'HBs Ag', 70), row('جاما', 'HBs Ag Quantitative', 660), row('ألفا', 'CRP', 60), row('بيتا', 'CRP (Qualitative)', 40), row('ألفا', 'Troponin I', 200), row('بيتا', 'Troponin I (Qualitative)', 150),
+    row('ألفا', 'B-HCG', 120), row('ألفا', 'Glucose', 20), row('بيتا', 'Urine glucose quantitative', 50)]);
+  assert.deepEqual(find(p, 'hbsag كمي'), ['HBs Ag Quantitative']); assert.deepEqual(find(p, 'HBsAg الكمي'), ['HBs Ag Quantitative']);
+  assert.deepEqual(find(p, 'hbsag نوعي'), ['HBs Ag']);                                      // the plain name is the yes / no test
+  assert.deepEqual(find(p, 'crp كمي'), ['CRP']); assert.deepEqual(find(p, 'crp نوعي'), ['CRP (Qualitative)']);     // no quantitative card: the one that does not say
+  assert.deepEqual(find(p, 'تروبونين كمي'), ['Troponin I']); assert.match(p.$('status').textContent, /يعني Troponin I/);
+  assert.equal(find(p, 'سكر كمي')[0], 'Glucose'); assert.equal(find(p, 'حمل رقمي')[0], 'B-HCG');
+  assert.equal(M.kindAsked('حمل رقمي'), null); assert.equal(M.kindAsked('كمي'), null); assert.deepEqual(M.kindAsked('hbsag كمى'), {type: 'quantitative', rest: 'hbsag'});
+});

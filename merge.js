@@ -275,7 +275,10 @@ const OLMerge = (function(){
     // fats and heart
     ['دهون|دهون الدم|دهنيات', 'lipid profile|cholesterol|tg|hdl|ldl'], ['كوليسترول نافع|كوليسترول مفيد', 'hdl'], ['كوليسترول ضار', 'ldl|direct ldl'],
     ['إنزيمات القلب|إنزيمات قلب|قلب|جلطة القلب|ذبحة|ذبحة صدرية', 'troponini|highsens t troponin|ckmb|cpk|myoglobin|ntprobnp'], ['فشل القلب|ضعف عضلة القلب', 'ntprobnp'],
+    ['تروبونين|تروبنين|تروبونين آي', 'troponini|highsens troponini|highsens t troponin|hs t troponin|t troponin|troponini*|troponin*'], ['ميوجلوبين', 'myoglobin'], ['فايبرينوجين|فيبرينوجين', 'fibrinogen'],
+    ['بروكالسيتونين|بروكالسيتونن', 'procalcitonin'], ['سيرولوبلازمين|سيريلوبلازمين', 'ceruloplasmin'], ['أمونيا', 'ammonia'], ['كومبس مباشر', 'coombs direct|coomb direct'], ['كومبس غير مباشر', 'coombs indirect|coomb indirect'],
     // hormones
+    ['استروجين|هرمون استروجين|إيستروجين|استروجن', 'estradiol|estriol|e3 estrogen'], ['هرمون بروجسترون|بروجستيرون|هرمون بروجستيرون', 'progesterone'], ['باراثرمون|باراثورمون', 'pth'], ['كالسيتونين', 'calcitonin|calcitonin thyro'], ['دوبامين', 'dopamine|dopamine urine'],
     ['غدة درقية|الغدة الدرقية|غدة|هرمون الغدة|هرمونات الغدة', 'tsh|freet4|freet3|t4|t3|antitpo|antitg'], ['غدة جار درقية|الغدة الجار درقية|جار درقية', 'pth'],
     ['هرمون الحليب|هرمون اللبن|حليب|لبن', 'prolactin'], ['هرمون الذكورة|تستوستيرون|تستستيرون', 'testosterone|free testosterone'],
     ['هرمون الأنوثة', 'estradiol|progesterone'], ['تبويض|هرمون التبويض|هرمونات التبويض', 'fsh|lh|estradiol|progesterone'],
@@ -292,6 +295,18 @@ const OLMerge = (function(){
     ['قطط|داء القطط|ميكروب القطط', 'igg toxoplasma|igm toxoplasma'], ['كورونا|كوفيد', 'covid*'], ['حصبة', 'igg measles|igm measles'], ['حصبة ألماني|حصبة ألمانية|الحصبة الألماني', 'igg rubella|igm rubella'],
     ['نكاف|غدة نكافية', 'igg mumps|igm mumps'], ['جديري|جديري مائي|الجديري المائي', 'igg vzv|igm vzv'],
     ['دم خفي|دم في البراز|دم مختفي', 'occultblood stool'],
+    ['سيتوميجالو|سيتوميجالوفيروس|سيتوميجالو فيروس', 'cmv igg|cmv igm'], ['روبيلا', 'igg rubella|igm rubella'], ['كلاميديا', 'chlamydia igg trachomatis|chlamydia igm trachomatis|ag chlamydia trachomatis|ag chlamydia'],
+    // cultures, by the sample; "مسحة" is read as "مزرعة"
+    ['مزارع', 'culture urine|bloodculture|culture stool|culture sputum|culture throat|culture wound|culture semen|culture discharge vaginal'],
+    ['مزرعة بول', 'culture urine|culture urine*'], ['مزرعة براز', 'culture stool|culture stools|culture stool*'], ['مزرعة دم', 'bloodculture|aerobic bloodculture|bloodculture manual sensitivity|bloodculture*'],
+    ['مزرعة حلق|مزرعة زور', 'culture throat|cutlure sensitivity swab throat|culture pharyngeal|culture throat*'], ['مزرعة لوز|مزرعة لوزتين', 'culture tonsillar|culture throat|culture tonsillar*'], ['مزرعة لسان', 'culture tongue|culture tongue*'],
+    ['مزرعة بلغم|مزرعة بصاق', 'culture sputum|culture sputum*'], ['مزرعة صديد|مزرعة خراج', 'culture pus|aerobic culture pus|aerobic anaerobic culture pus|culture pus*'], ['مزرعة جرح|مزرعة جروح', 'culture wound|aerobic culture wound|culture wound*'],
+    ['مزرعة سائل منوي|مزرعة مني|مزرعة حيوانات منوية', 'culture semen|culture semen*'], ['مزرعة بروستاتا', 'culture prostatic|culture discharge prostatic|culture prostatic secretion|culture prostatic*'], ['مزرعة مجرى البول', 'culture discharge urethral|culture discharge urethral*'],
+    ['مزرعة مهبل|مزرعة مهبلية|مزرعة إفرازات مهبلية', 'culture discharge vaginal|culture vaginal|culture discharge vaginal*'], ['مزرعة عنق رحم|مزرعة عنق الرحم', 'cervical culture discharge|cervical culture|cervical culture discharge*'],
+    ['مزرعة أذن|مزرعة ودن', 'culture discharge ear left|culture discharge ear right|culture ear|culture discharge ear left*'], ['مزرعة عين', 'culture eye|conjunctival culture left|conjunctival culture right|culture eye*'], ['مزرعة أنف|مزرعة مناخير', 'culture nasal|culture discharge nasal|culture nasal*'],
+    ['مزرعة فطريات', 'culture fungus|culture fungal|culture fungus*'], ['مزرعة درن|مزرعة سل', 'culture tb|culture mgit mycobacterium tb|culture tb*'], ['مزرعة قسطرة', 'catheter culture tip|catheter central culture venous|catheter culture tip*'],
+    ['مزرعة نخاع|مزرعة سائل نخاعي|مزرعة سائل نخاع|مزرعة سائل النخاع', 'csf culture|csf culture*'], ['مزرعة استسقاء|مزرعة سائل استسقاء', 'ascitic culture|ascitic culture*'], ['مزرعة بلوري|مزرعة سائل بلوري', 'culture pleural|culture pleural*'], ['مزرعة سائل مفصل|مزرعة سائل المفصل|مزرعة سائل زلالي', 'culture synovial|culture fluide synovial|culture synovial*'],
+    ['بلغم|بصاق', 'sputum|culture sputum|afb sputum'],
     // immunity
     ['روماتيزم', 'rf|aso|crp|esr|ccp'], ['حمى روماتيزمية|الحمى الروماتيزمية', 'aso|esr|crp'], ['روماتويد', 'rf|ccp'], ['ذئبة|ذئبة حمراء|الذئبة الحمراء', 'ana|antidsdna|complementc3|complementc4|antism'],
     ['حساسية القمح|حساسية قمح|سيلياك|حساسية الجلوتين|جلوتين', 'iga ttg|igg ttg|endomysial iga|endomysial igg|gliadin iga|gliadin igg|ige wheat|ige gluten*'],
@@ -308,8 +323,15 @@ const OLMerge = (function(){
   const charged = s => /^\s*[a-z]{1,2}\s*\d?[+-]+\s*$/i.test(s || '');
   function spoken(s){
     if (charged(s)) return s.toLowerCase().replace(/\s+/g, '');
-    return norm(s).replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '').split(' ').map(w => /^ال../.test(w) ? w.slice(2) : w)
+    s = norm(s).replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '').split(' ').map(w => /^ال../.test(w) ? w.slice(2) : w)
       .filter(w => !/^(تحليل|تحاليل|اختبار|فحص|نسبه|مستوي|قياس|عايز|عاوز|سعر)$/.test(w)).join(' ');
+    // "مسحة من الحلق" and "مزرعة وحساسية بول" ask for the culture of that sample
+    return /^(مزرعه|مسحه) ./.test(s) ? s.replace(/^مسحه /, 'مزرعه ').replace(/ (وحساسيه|من|علي|عينه|مسحه)(?= |$)/g, '') : s;
+  }
+  /* "hbsag كمي" -> {type: 'quantitative', rest: 'hbsag'}: the kind asked for in Arabic after a name, or null */
+  function kindAsked(q){
+    const m = /^(.*\S)\s+(?:ال)?(كمي|كمى|كمية|كميه|نوعي|نوعى|وصفي|كيفي)$/.exec((q || '').trim());
+    return m && !said(q) ? {type: /^كم/.test(m[2]) ? 'quantitative' : 'qualitative', rest: m[1]} : null;
   }
   let words = null;
   /* letters changed, missing or swapped between two spellings, up to `most` */
@@ -456,6 +478,6 @@ const OLMerge = (function(){
     cards.forEach((_, i) => { const r = find(i); if (!out.has(r)) out.set(r, []); out.get(r).push(i); });
     return [...out.values()];
   }
-  return {norm, read, join, kind, sample, aliases, said, MEANINGS, NAMES, NOTES, MEANS};
+  return {norm, read, join, kind, sample, aliases, said, kindAsked, MEANINGS, NAMES, NOTES, MEANS};
 })();
 if (typeof module !== 'undefined') module.exports = OLMerge;
