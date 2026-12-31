@@ -196,7 +196,7 @@ const OLMerge = (function(){
     // time and sample wording.
     ['24 ?(?:h|hrs?|hours?)', '24h'], ['urine 24h|24h urine|24h in urine|urine in 24h|in 24h urine', '24h urine'], ['in urine|urinary', 'urine'],
     ['a ?/?c ratio|alb(?:umin)? creat(?:inine)?', 'albumin creatinine'],
-    ['(factor\\d+) (?:assay )?(?:in )?(?:plasma )?(?:in )?\\d+(?= |$)', '$1'], ['qualitative|qual', 'qualitative'], ['quantitative|quant', 'quantitative'], ['(?:culture (?:and )?sensitivity)', 'culture'],
+    ['(factor\\d+) (?:assay )?(?:in )?(?:plasma )?(?:in )?\\d+(?= |$)', '$1'], ['qual(?:i|it|iti|itative)?|qulitative', 'qualitative'], ['quant(?:i|it|iti|ative|itive|itative)?', 'quantitative'], ['(?:culture (?:and )?sensitivity)', 'culture'],
   ]);
   /* 3. Words that say nothing about which test it is. */
   /* An abbreviation has one meaning per test. The catalogue expanded them blindly: the pathology stain
@@ -242,6 +242,18 @@ const OLMerge = (function(){
   /* these words already mean "antibody" */
   const ISAB = /^(asma|actinab|ama|ana|lkm|antidsdna|anca|panca|canca|parietalcellab|antitpo|antitg|trab|cardiolipin|phospholipid|b2gp1|ccp|ttg|endomysial|gliadin|reticulin|asca|antism|ssaro|ssbla|antijo1|antiscl70|centromere|antihistone|antirnp|antiu1rnp|islet|antiinsulin|antigad|achrab|aqp4|gbm|antimpo|antipr3|antisperm|antiovarian|antiadrenal|plateletab|aso|antidnaseb|antihbs|antihbe|hbcab)$/;
 
+  /* Yes / no and "how much" are two tests with two prices. A lab that writes neither gets its own card, because
+     the name does not say which one it sells... */
+  const TYPE = /^(qualitative|quantitative)$/;
+  /* ...except where the plain name has one everyday meaning. The laboratory can change this list. */
+  const MEANS = {
+    hbsag: 'qualitative', 'ab hiv': 'qualitative', 'occultblood stool': 'qualitative',
+    antihbs: 'quantitative', bhcg: 'quantitative', aso: 'quantitative', troponini: 'quantitative', 'highsens t troponin': 'quantitative',
+    'fructose semen': 'quantitative', alcohol: 'quantitative',
+  };
+  /* here "titre" or nephelometry is the quantitative test; for the autoantibodies it is only a way of reporting */
+  const BY_TITRE = /^(crp|rf|calprotectin|ag hpylori stool|cannabinoids(?: urine)?)$/;
+
   function read(name){
     let s = norm(name).replace(/ (required|positive results are)\b.*$/, '').replace(/cholesterolnon/g, 'cholesterol non').replace(/\baids test\b/g, '')
       .replace(/peroxidaes/g, 'peroxidase').replace(/\banti(?=thyroid|microsomal|nuclear|mitochondrial)/g, 'anti ').replace(/imunnoassay/g, 'immunoassay');            // "Required: age, sex..." is for the patient, not the test
@@ -277,16 +289,21 @@ const OLMerge = (function(){
     if (t.some(w => CLASS.test(w))) drop('ab', 'anti', 'immunoglobulin');
     else if (t.includes('anti')) t = t.filter(w => w !== 'ab' && w !== 'anti').concat('ab');
     t = [...new Set(t)].sort();
-    return {sig: t.join(' '), tag: [...new Set(tags)].join(' · '), apart: apart(t)};
+    const base = t.filter(w => !TYPE.test(w));
+    let type = t.filter(w => TYPE.test(w));
+    if (!type.length && BY_TITRE.test(base.join(' ')) && tags.some(x => x === 'Titre' || x === 'Nephelometry')) type = ['quantitative'];
+    if (type.length === 1 && MEANS[base.join(' ')] === type[0]) type = [];
+    t = base.concat(type).sort();
+    return {sig: t.join(' '), tag: [...new Set(tags)].join(' · '), apart: apart(t), base: base.join(' '), type: type.join(' ')};
   }
   /* What must never share a card even when the catalogue put it under one key: the sample, the time of the sample,
-     PCR against serology, qualitative against quantitative PCR, and rows that are not a patient's test. */
+     PCR against serology, qualitative against quantitative, and rows that are not a patient's test. */
   const SAMPLE = /^(urine|24h|csf|stool|semen|saliva|ascitic|pleural|synovial|pericardial|amniotic|fluid|sweat|hair|cervical|water|food|milk|bloodculture|rbc|tissue|paraffin|marrow|nasal|vaginal)$/;
   const TIME = /^(am|pm|postprandial|peak|trough|h\d+(p5)?)$/;
   const sample = apart => apart.split(' ').filter(w => SAMPLE.test(w) || TIME.test(w)).join(' ');
   function apart(t){
     const p = t.includes('pcr');
-    return t.filter(w => SAMPLE.test(w) || TIME.test(w) || w === 'pcr' || w === 'vet' || w === 'totalplusfree' || w === 'ratio' || w === 'avidity' || w === 'qualitativehcg' || /^(rapid|alpha|beta|gamma|kappa|lambda|free|direct|indirect|activity|inhibitor|electrophoresis|culture|reverse|uptake|index|clearance|ig[gmaed]\\d?|[a-e]|[i]{1,3}|highsens|ionized|isoenzymes?|class|panel|profile)$/.test(w) || (p && /^(qualitative|quantitative|genotyping)$/.test(w))).join(' ');
+    return t.filter(w => SAMPLE.test(w) || TIME.test(w) || w === 'pcr' || w === 'vet' || w === 'totalplusfree' || w === 'ratio' || w === 'avidity' || w === 'qualitativehcg' || /^(rapid|alpha|beta|gamma|kappa|lambda|free|direct|indirect|activity|inhibitor|electrophoresis|culture|reverse|uptake|index|clearance|ig[gmaed]\\d?|[a-e]|[i]{1,3}|highsens|ionized|isoenzymes?|class|panel|profile)$/.test(w) || TYPE.test(w) || (p && w === 'genotyping')).join(' ');
   }
   /* Rows a patient never asks for by name: shown apart, below the results. */
   function kind(name){
@@ -314,6 +331,6 @@ const OLMerge = (function(){
     cards.forEach((_, i) => { const r = find(i); if (!out.has(r)) out.set(r, []); out.get(r).push(i); });
     return [...out.values()];
   }
-  return {norm, read, join, kind, sample, aliases, MEANINGS, NAMES, NOTES};
+  return {norm, read, join, kind, sample, aliases, MEANINGS, NAMES, NOTES, MEANS};
 })();
 if (typeof module !== 'undefined') module.exports = OLMerge;
