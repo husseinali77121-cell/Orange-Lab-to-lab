@@ -35,12 +35,25 @@ const OLMerge = (function(){
   }
   const P = (list) => list.map(([a, to]) => [new RegExp('\\b(?:' + a.replace(/AB/g, AB) + ')\\b', 'g'), ' ' + to + ' ', starts(a)]);
   const heads = s => new Set(s.split(' ').map(w => w.slice(0, 2)));
+  /* The rules are tried in their order, but only those whose first letters are in the name: a name looks up its own
+     few words in a list made once, instead of asking every rule about them. */
+  function index(rules){
+    const by = new Map(), any = new Uint8Array(rules.length);
+    rules.forEach(([, , first], i) => {
+      if (!first) any[i] = 1;
+      else first.forEach(f => { if (!by.has(f)) by.set(f, []); by.get(f).push(i); });
+    });
+    return {by, any};
+  }
   function apply(rules, s){
-    let h = heads(s);
-    for (const [re, to, first] of rules) {
-      if (first && !first.some(f => h.has(f))) continue;
-      const n = s.replace(re, to);
-      if (n !== s) { s = n.replace(/\s+/g, ' ').trim(); h = heads(s); }
+    const {by, any} = rules.index || (rules.index = index(rules));
+    const due = any.slice(), seen = new Set();
+    const look = () => heads(s).forEach(h => { if (!seen.has(h)) { seen.add(h); (by.get(h) || []).forEach(i => { due[i] = 1; }); } });
+    look();
+    for (let i = 0; i < rules.length; i++) {
+      if (!due[i]) continue;
+      const n = s.replace(rules[i][0], rules[i][1]);
+      if (n !== s) { s = n.replace(/\s+/g, ' ').trim(); look(); }
     }
     return s;
   }
@@ -118,6 +131,8 @@ const OLMerge = (function(){
     ['apo ?lipoprotein|apo(?= [abe]\\d?)', 'apo'], ['lipoprotein (?:a|little a)|lp ?a', 'lpa'],
     ['total protein|protein total|proteins total', 'totalprotein'],
     ['total iron binding capacity|iron binding capacity total|tibc', 'tibc'], ['unsaturated iron binding capacity|uibc', 'uibc'],
+    // a salt written by its symbol alone ("K+", "MG")
+    ['^k$', 'potassium'], ['^mg$', 'magnesium'], ['^ca$', 'calcium'], ['^cl$', 'chloride'],
     ['iron|fe(?= |$)', 'iron'], ['na ?(?:sodium)|sodium na|sodium|na(?= |$)', 'sodium'], ['potassium k|k potassium|potassium|k(?= (?:in|$))', 'potassium'],
     ['chlorides? cl|chlorides?|cl(?= (?:in|$))', 'chloride'], ['calcium ca|calcium|ca(?= (?:in|total|ionized|$))', 'calcium'],
     ['magnesium mg|mg magnesium|magnesium|mg(?= (?:in|$))', 'magnesium'], ['phosph(?:orus|orous|ates?)|po4', 'phosphorus'],
@@ -222,8 +237,111 @@ const OLMerge = (function(){
   const MEANINGS = {
     tg: ['triglyceride', 'triglycerides', 'thyroglobulin'],
   };
+  /* What people say -> the tests it means, in the order they are shown. On the left the everyday words, on the right
+     the test as read() writes it ("base"); a star at the end takes every test that has that word. Hamza, "ال", ة / ه
+     and ى / ي do not matter. The laboratory can add a line here and to tests/words.test.js. */
+  const SAY = [
+    // blood
+    ['صورة دم|صورة دم كاملة|صورة الدم', 'cbc'],
+    ['أنيميا|فقر دم|فقر الدم', 'cbc|ferritin|iron|tibc|vitb12|folate'],
+    ['أنيميا الفول|حساسية الفول|تكسير الفول', 'g6pd'],
+    ['أنيميا البحر المتوسط|أنيميا البحر الأبيض|أنيميا البحر الأبيض المتوسط|ثلاسيميا', 'electrophoresis hb|thalassemia*'],
+    ['أنيميا منجلية|الأنيميا المنجلية', 'sickling|electrophoresis hb'],
+    ['مخزون الحديد|مخزن الحديد|حديد مخزون|iron stores|iron store', 'ferritin'],
+    ['حديد|حديد الدم|نسبة الحديد', 'iron|tibc|ferritin|uibc'],
+    ['تجلط|تجلط الدم|سيولة|سيولة الدم|سيولة وتجلط|وظائف التجلط', 'pt|aptt|fibrinogen|ddimer|bleeding time|clotting time'],
+    ['جلطة|جلطات|جلطة الساق|جلطة الرئة', 'ddimer|fibrinogen|pt|aptt'],
+    ['فصيلة دم|فصيلة|فصيلة الدم', 'abo|rh'], ['توافق دم|توافق الدم|توافق نقل دم', 'blood cross match transfusion'],
+    ['كومبس', 'coombs direct|coomb direct|coombs indirect|coomb indirect'],
+    ['صفائح|صفائح الدم', 'count platelet|platelets|cbc'], ['غازات الدم|غازات', 'blood gases|acid base blood gases'],
+    ['التهاب|دلالات الالتهاب', 'crp|esr|procalcitonin'], ['سرعة ترسيب|سرعة الترسيب|ترسيب', 'esr'],
+    // sugar
+    ['سكر|سكر الدم|سكر صائم|سكر عشوائي', 'glucose'], ['سكر فاطر|سكر بعد الأكل|سكر بعد الفطار', 'glucose postprandial'],
+    ['سكر تراكمي|التراكمي|تراكمي|مخزون السكر|سكر مخزون', 'hba1c'],
+    ['منحنى السكر|منحنى سكر|سكر الحمل|سكر حمل', 'curve glucose*|glucose tolerance*'],
+    ['مقاومة الأنسولين|مقاومة أنسولين', 'homair|insulin'],
+    // liver, kidney, salts
+    ['وظائف كبد|وظائف الكبد', 'function liver|alt|ast|albumin|bilirubin total|bilirubin direct|alp|ggt'],
+    ['إنزيمات الكبد|إنزيمات كبد|كبد', 'alt|ast|ggt|alp'], ['كبد دهني|دهون الكبد', 'alt|ast|ggt|tg'],
+    ['صفرا|صفراء|الصفرا|نسبة الصفرا', 'bilirubin total|bilirubin direct|bilirubin indirect'], ['مرارة', 'bilirubin total|bilirubin direct|alp|ggt'],
+    ['وظائف كلى|وظائف الكلى|كلى', 'function kidney|creatinine|urea|uricacid'],
+    ['زلال|زلال الدم', 'albumin|protein urine|24h protein urine'], ['زلال البول|زلال في البول', 'protein urine|24h protein urine|creatinine protein ratio|microalbumin|albumin creatinine ratio'],
+    ['نقرس|أملاح|أملاح الدم|حمض البول', 'uricacid'], ['شوارد|شوارد الدم|أملاح ومعادن', 'sodium|potassium|chloride|calcium|magnesium'],
+    ['حصوات|حصوة|حصوات الكلى', 'stone|uricacid|calcium|24h calcium urine|24h uricacid urine|24h oxalate urine'],
+    ['كالسيوم متأين|كالسيوم نشط|كالسيوم حر', 'calcium ionized'],
+    ['مغنسيوم|مغنيسيوم|ماغنسيوم|ماغنيسيوم|مغنيزيوم', 'magnesium|magnesium urine|24h magnesium urine'],
+    ['بنكرياس', 'amylase|lipase'], ['عضلات|إنزيمات العضلات', 'cpk|aldolase|ldh'],
+    ['عظام|هشاشة|هشاشة العظام', 'calcium|phosphorus|alp|vitd|pth|osteocalcin'],
+    // fats and heart
+    ['دهون|دهون الدم|دهنيات', 'lipid profile|cholesterol|tg|hdl|ldl'], ['كوليسترول نافع|كوليسترول مفيد', 'hdl'], ['كوليسترول ضار', 'ldl|direct ldl'],
+    ['إنزيمات القلب|إنزيمات قلب|قلب|جلطة القلب|ذبحة|ذبحة صدرية', 'troponini|highsens t troponin|ckmb|cpk|myoglobin|ntprobnp'], ['فشل القلب|ضعف عضلة القلب', 'ntprobnp'],
+    // hormones
+    ['غدة درقية|الغدة الدرقية|غدة|هرمون الغدة|هرمونات الغدة', 'tsh|freet4|freet3|t4|t3|antitpo|antitg'], ['غدة جار درقية|الغدة الجار درقية|جار درقية', 'pth'],
+    ['هرمون الحليب|هرمون اللبن|حليب|لبن', 'prolactin'], ['هرمون الذكورة|تستوستيرون|تستستيرون', 'testosterone|free testosterone'],
+    ['هرمون الأنوثة', 'estradiol|progesterone'], ['تبويض|هرمون التبويض|هرمونات التبويض', 'fsh|lh|estradiol|progesterone'],
+    ['مخزون المبيض|مخزون التبويض|مخزون البويضات', 'amh'], ['هرمون التوتر|كورتيزون', 'cortisol|am cortisol|cortisol pm'], ['غدة كظرية|الغدة الكظرية', 'cortisol|am cortisol|cortisol pm|acth|aldosterone|dheas'],
+    ['حمل رقمي|حمل بالدم|حمل في الدم|حمل دم|هرمون الحمل', 'bhcg'], ['حمل بول|حمل بالبول|حمل في البول', 'pregnancy urine|bhcg'], ['حمل|اختبار حمل', 'bhcg|pregnancy urine'],
+    ['حيوانات منوية|حيوان منوي|الحيوانات المنوية|عدد الحيوانات المنوية|سائل منوي|السائل المنوي|خصوبة الرجل|عقم الرجال', 'semen'],
+    // infection
+    ['إيدز|الإيدز|نقص المناعة|فيروس نقص المناعة|aids', 'ab hiv|hiv*'], ['فيروس سي|فيرس سي|التهاب كبدي سي', 'ab hcv|hcv pcr'], ['فيروس بي|فيرس بي|التهاب كبدي بي', 'hbsag|hbv pcr|antihbs|hbcab'],
+    ['فيروس إيه|فيروس أ|فيرس ايه|التهاب كبدي أ', 'hav igm|hav igg'], ['فيروسات الكبد|فيروسات كبد|فيروس كبدي|التهاب كبدي', 'ab hcv|hbsag|hav igm|hev igm'],
+    ['تيفود|تيفويد|حمى التيفود|التيفويد', 'widal|culture stool|igg salmonella typhi|igm salmonella typhi'], ['حمى مالطية|الحمى المالطية|مالطية', 'brucella igg|brucella igm|brucella'],
+    ['ملاريا', 'malariafilm|ag malaria|ab malaria'], ['بلهارسيا', 'ab bilharzia|ag bilharzia|ag bilharzia urine'], ['ديدان|طفيليات', 'stool'],
+    ['درن|سل|الدرن|السل', 'quantiferon|culture tb|ab tb|pcr tb|tb*'], ['زهري', 'vdrl|rpr|tpha'], ['سيلان', 'culture gonorrhea|gonorrhea*'],
+    ['جرثومة المعدة|جرثومة معدة|ميكروب المعدة|بكتيريا المعدة', 'ag hpylori stool|breath urea|hpylori igg|hpylori igm|hpylori iga'],
+    ['قطط|داء القطط|ميكروب القطط', 'igg toxoplasma|igm toxoplasma'], ['كورونا|كوفيد', 'covid*'], ['حصبة', 'igg measles|igm measles'], ['حصبة ألماني|حصبة ألمانية|الحصبة الألماني', 'igg rubella|igm rubella'],
+    ['نكاف|غدة نكافية', 'igg mumps|igm mumps'], ['جديري|جديري مائي|الجديري المائي', 'igg vzv|igm vzv'],
+    ['دم خفي|دم في البراز|دم مختفي', 'occultblood stool'],
+    // immunity
+    ['روماتيزم', 'rf|aso|crp|esr|ccp'], ['حمى روماتيزمية|الحمى الروماتيزمية', 'aso|esr|crp'], ['روماتويد', 'rf|ccp'], ['ذئبة|ذئبة حمراء|الذئبة الحمراء', 'ana|antidsdna|complementc3|complementc4|antism'],
+    ['حساسية القمح|حساسية قمح|سيلياك|حساسية الجلوتين|جلوتين', 'iga ttg|igg ttg|endomysial iga|endomysial igg|gliadin iga|gliadin igg|ige wheat|ige gluten*'],
+    ['التهاب القولون|قولون', 'calprotectin|lactoferrin stool|occultblood stool'], ['بروتين سي', 'crp|proteinc'], ['سي تفاعلي|بروتين سي التفاعلي|بروتين سي تفاعلي', 'crp|crp highsens'],
+    // markers
+    ['دلالات أورام|دلالات الأورام|دلالة أورام|أورام', 'cea|afp|ca199|ca125|ca153|psa'], ['أورام القولون|ورم القولون', 'cea|ca199'], ['أورام المبيض|ورم المبيض', 'ca125'], ['أورام الثدي|ورم الثدي', 'ca153'],
+    ['أورام الكبد|ورم الكبد', 'afp'], ['أورام البنكرياس|ورم البنكرياس', 'ca199'], ['بروستاتا|البروستاتا|أورام البروستاتا|ورم البروستاتا', 'psa|freepsa|psaratio|psa totalplusfree'],
+    // others
+    ['بول', 'urine'], ['براز', 'stool'], ['رصاص', 'lead'], ['زئبق', 'mercury'], ['مخدرات', 'abuse drug profile|abuse drug multi|abuse drug*'], ['حشيش', 'cannabinoids*'], ['ترامادول', 'tramadol*'], ['كحول', 'alcohol|alcohol urine'],
+    // the symbols of the salts, as they are written with their charge
+    ['ca|ca++|ca+|ca2+', 'calcium|calcium ionized|calcium urine|24h calcium urine'], ['na+', 'sodium|sodium urine|24h sodium urine'], ['k+', 'potassium|potassium urine|24h potassium urine'],
+    ['mg++|mg+|mg2+', 'magnesium|magnesium urine|24h magnesium urine'], ['cl-', 'chloride|chloride urine|24h chloride urine'], ['li+', 'lithium'], ['fe++|fe+|fe2+|fe3+', 'iron'], ['zn++|zn2+', 'zinc'], ['cu++|cu2+', 'copper'],
+  ];
+  const charged = s => /^\s*[a-z]{1,2}\s*\d?[+-]+\s*$/i.test(s || '');
+  function spoken(s){
+    if (charged(s)) return s.toLowerCase().replace(/\s+/g, '');
+    return norm(s).replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '').split(' ').map(w => /^ال../.test(w) ? w.slice(2) : w)
+      .filter(w => !/^(تحليل|تحاليل|اختبار|فحص|نسبه|مستوي|قياس|عايز|عاوز|سعر)$/.test(w)).join(' ');
+  }
+  let words = null;
+  /* letters changed, missing or swapped between two spellings, up to `most` */
+  function slips(a, b, most){
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    let p2 = null, p1 = Array.from({length: b.length + 1}, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const c = [i];
+      for (let j = 1; j <= b.length; j++) {
+        let v = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (p2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        c.push(v);
+      }
+      p2 = p1; p1 = c;
+    }
+    return p1[b.length];
+  }
+  /* The tests an everyday word means: ["pt", "aptt"...], or null. near: also take a word with a slip of one letter. */
+  function said(q, near){
+    if (!words) { words = new Map(); SAY.forEach(([w, to]) => w.split('|').forEach(x => words.set(spoken(x), to.split('|')))); }
+    const k = spoken(q);
+    if (!k) return null;
+    if (words.has(k)) return words.get(k);
+    if (!near || k.length < 6 || charged(q)) return null;
+    let best = null;
+    for (const [w, to] of words) if (w.length >= 6 && slips(k, w, 1) === 1) { if (best && best !== to) return null; best = to; }
+    return best;
+  }
+
   /* The clear name for a card whose labs wrote it badly or only as an abbreviation. */
   const NAMES = {
+    'potassium': {n: 'Potassium (K)', ar: 'بوتاسيوم'},
     'vitd': {n: 'Vitamin D (25-OH)', ar: 'فيتامين د (المخزون)'},
     'vitd125': {n: 'Vitamin D 1,25 (OH)2', ar: 'فيتامين د النشط'},
     'spinal muscular atrophy': {n: 'Spinal Muscular Atrophy (SMA)', ar: 'ضمور العضلات الشوكي (تحليل جيني)'},
@@ -254,17 +372,24 @@ const OLMerge = (function(){
   /* here "titre" or nephelometry is the quantitative test; for the autoantibodies it is only a way of reporting */
   const BY_TITRE = /^(crp|rf|calprotectin|ag hpylori stool|cannabinoids(?: urine)?)$/;
 
+  /* One name is asked about many times while the cards are made: it is worked out once. */
+  const known = new Map();
   function read(name){
+    let r = known.get(name);
+    if (!r) known.set(name, r = Object.freeze(readName(name)));
+    return r;
+  }
+  function readName(name){
     let s = norm(name).replace(/ (required|positive results are)\b.*$/, '').replace(/cholesterolnon/g, 'cholesterol non').replace(/\baids test\b/g, '')
       .replace(/peroxidaes/g, 'peroxidase').replace(/\banti(?=thyroid|microsomal|nuclear|mitochondrial)/g, 'anti ').replace(/imunnoassay/g, 'immunoassay');            // "Required: age, sex..." is for the patient, not the test
     // spinal muscular atrophy is one test whatever the technique; it is not ASMA and not the actin stain
     if (/\bspinal muscular atroph?y|\bsmn ?[12]\b/.test(s) || (/\bsma\b/.test(s) && /\b(pcr|gene|mutations?|carrier|dna|mlpa)\b/.test(s) && !/actin|smooth|\bab\b/.test(s)))
-      return {sig: 'spinal muscular atrophy', apart: '', tag: [['mlpa','MLPA'],['focus panel','Focus panel'],['sequencing','Sequencing'],['pcr','PCR'],['carrier','Carrier']].filter(x => s.includes(x[0])).map(x => x[1]).join(' · ')};
+      return {sig: 'spinal muscular atrophy', base: 'spinal muscular atrophy', type: '', apart: '', tag: [['mlpa','MLPA'],['focus panel','Focus panel'],['sequencing','Sequencing'],['pcr','PCR'],['carrier','Carrier']].filter(x => s.includes(x[0])).map(x => x[1]).join(' · ')};
     // vitamin D: the store form (25-OH) and the active form (1,25) are two tests, each written in many ways
     if (/\bvit(?:amin)? ?d ?[23]?\b/.test(s)) {
       const active = /\b1p25|\b1 25\b/.test(s);
       const left = s.replace(/\b(1p25|1|25)(?=oh|hydroxy|di)/g, '$1 ').split(' ').filter(w => !/^(vit|vitamin|vitd3?|d|d3|1p25|1|25|2|oh|3|di|total|level|in|serum|of|for|by|and|active|(di)?hydroxy?(vit|vitamin)?|((di)?hydroxy)?ch?ole?calciferol|calcitriol)$/.test(w));
-      if (!left.length) return {sig: active ? 'vitd125' : 'vitd', tag: '', apart: ''};
+      if (!left.length) return {sig: active ? 'vitd125' : 'vitd', base: active ? 'vitd125' : 'vitd', type: '', tag: '', apart: ''};
     }
     const tags = [];
     const allergy = /\b(ige|rast|allerg)/.test(s);
@@ -331,6 +456,6 @@ const OLMerge = (function(){
     cards.forEach((_, i) => { const r = find(i); if (!out.has(r)) out.set(r, []); out.get(r).push(i); });
     return [...out.values()];
   }
-  return {norm, read, join, kind, sample, aliases, MEANINGS, NAMES, NOTES, MEANS};
+  return {norm, read, join, kind, sample, aliases, said, MEANINGS, NAMES, NOTES, MEANS};
 })();
 if (typeof module !== 'undefined') module.exports = OLMerge;
