@@ -176,6 +176,7 @@ function start({ data: rows, labs, orange, abbreviations: abbr, titles, settings
   const m = hash.match(/^#q=(.*)$/);
   if (m){ $('q').value = m[1]; S.q = m[1]; $('clear').hidden = false; }
   render();
+  setTimeout(warm, 60);
 }
 
 function fatal(message) {
@@ -277,6 +278,7 @@ function saveFavourites(){
 /* 1. rows with one key are one card, as the catalogue says, except where the key holds two samples or two times
       (serum and urine, AM and PM...): those are parted, so one sample's price never shows for another.
    2. cards that are the same test under another name are joined (merge.js). */
+const cased = (was, now) => was === was.toUpperCase() ? now.toUpperCase() : was === was.toLowerCase() ? now.toLowerCase() : now;
 function buildGroups(){
   const parts = new Map(), used = new Map();
   const uniqueId = id => { const n = (used.get(id) || 0) + 1; used.set(id, n); return n > 1 ? id + '#' + n : id; };
@@ -350,53 +352,69 @@ function buildGroups(){
     if (t && t.n && (plain(t.n) || !plain(best))) best = t.n;
     const told = OLMerge.read([...g.names.keys()][0]), clear = OLMerge.NAMES[OLMerge.read(best).sig];
     if (clear) best = clear.n;
+    // "Qulitative" and "Quantative" are how some labs write the two words: spelled right, so the kind is not added again
+    best = best.replace(/\bqul+itative\b/i, x => cased(x, 'Qualitative')).replace(/\bquant(?:at|it)ive\b/i, x => cased(x, 'Quantitative'));
     g.type = told.type; g.base = told.base;
     if (TYPES[g.type] && !/\bqualit|\bquant|\bquali?\b/i.test(best)) best += g.type === 'quantitative' ? ' (Quantitative)' : ' (Qualitative)';
     g.name = best;
     g.nameN = norm(best);
     g.nameAr = (clear && clear.ar) || (t && t.ar) || '';
-    const parts = [best];
-    g.rows.forEach(r => {
-      if (!g.nameAr && r.name_ar) g.nameAr = r.name_ar;
-      if (r.name && r.name !== best) parts.push(r.name);
-      if (r.name_ar) parts.push(r.name_ar);
-      (r.aliases||[]).forEach(a => parts.push(a));
-      if (r.key) parts.push(r.key);
-    });
-    g.orange.forEach(e => { parts.push(e.name); if (!g.rows.length && e.category) parts.push(e.category); });
+    if (!g.nameAr) g.nameAr = (g.rows.find(r => r.name_ar) || {}).name_ar || '';
     g.lab = labLines(g);
     const low = lowestPartner(g);
     g.minPrice = low ? low.price : null;
     g.nLabs = g.lab.length;
     g.nPriced = g.lab.filter(l => l.best).length;
     g.side = !!g.kind && !g.orange.length;            // what Orange Lab itself sells is never put aside
-    const full = norm(parts.join(' '));
-    g.search = full + ' ' + stripAl(full);
-    g.abbr = new Set();
-    const en = [], arr = [];
-    parts.forEach(p => {
-      const n = norm(p);
-      if (!n) return;
-      if (/[\u0621-\u064A]/.test(n)) arr.push(n); else en.push(n);
-      if (!/[\u0621-\u064A]/.test(n) && n.length <= 12 && n.split(' ').length <= 2 && !/^\d+$/.test(n)) g.abbr.add(n);
-    });
-    g.rows.forEach(r => { if (r.code) g.abbr.add(norm(r.code)); });
-    g.names.forEach((c, n) => (n.match(/\(([^()]{2,12})\)/g) || []).forEach(m => g.abbr.add(norm(m))));
-    g.words = new Set(parts.flatMap(p => { const n = norm(p); return n.split(' ').concat(stripAl(n).split(' ')); }));
-    const enS = en.join(' ');
-    g.enSearch = enS;
-    const arS = arr.join(' ');
-    g.arSearch = arS + ' ' + stripAl(arS);
-    g.grams = grams(g.search);
-    g.nameGrams = grams(g.nameN + ' ' + (g.key||''));
-    g.arGrams = [...new Set((g.rows.flatMap(r => r.aliases||[]).filter(a => /[\u0600-\u06FF]/.test(a))))].slice(0,6).map(a => grams(norm(a)));
-    g.orange.forEach(e => g.arGrams.push(grams(norm(e.name))));
   });
   const kin = new Map();
   groups.forEach(g => { if (g.base && !g.kind) { if (!kin.has(g.base)) kin.set(g.base, []); kin.get(g.base).push(g); } });
   groups.forEach(g => { g.kin = g.kind ? [] : (kin.get(g.base) || []).filter(x => x.type !== g.type); });
   S.groups = groups;
   S.byId = new Map(groups.flatMap(g => g.ids.map(id => [id, g])));
+}
+
+/* What the search needs of a card: made once, when it is first needed. The page used to make it for every card
+   before showing anything, and that was a large part of the wait after the password. */
+function ready(g){
+  if (g.search) return g;
+  const best = g.name, parts = [best];
+  g.rows.forEach(r => {
+    if (r.name && r.name !== best) parts.push(r.name);
+    if (r.name_ar) parts.push(r.name_ar);
+    (r.aliases||[]).forEach(a => parts.push(a));
+    if (r.key) parts.push(r.key);
+  });
+  g.orange.forEach(e => { parts.push(e.name); if (!g.rows.length && e.category) parts.push(e.category); });
+  const full = norm(parts.join(' '));
+  g.search = full + ' ' + stripAl(full);
+  g.abbr = new Set();
+  const en = [], arr = [];
+  parts.forEach(p => {
+    const n = norm(p);
+    if (!n) return;
+    if (/[\u0621-\u064A]/.test(n)) arr.push(n); else en.push(n);
+    if (!/[\u0621-\u064A]/.test(n) && n.length <= 12 && n.split(' ').length <= 2 && !/^\d+$/.test(n)) g.abbr.add(n);
+  });
+  g.rows.forEach(r => { if (r.code) g.abbr.add(norm(r.code)); });
+  g.names.forEach((c, n) => (n.match(/\(([^()]{2,12})\)/g) || []).forEach(m => g.abbr.add(norm(m))));
+  g.words = new Set(parts.flatMap(p => { const n = norm(p); return n.split(' ').concat(stripAl(n).split(' ')); }));
+  const enS = en.join(' ');
+  g.enSearch = enS;
+  const arS = arr.join(' ');
+  g.arSearch = arS + ' ' + stripAl(arS);
+  g.grams = grams(g.search);
+  g.nameGrams = grams(g.nameN + ' ' + (g.key||''));
+  g.arGrams = [...new Set((g.rows.flatMap(r => r.aliases||[]).filter(a => /[\u0600-\u06FF]/.test(a))))].slice(0,6).map(a => grams(norm(a)));
+  g.orange.forEach(e => g.arGrams.push(grams(norm(e.name))));
+  return g;
+}
+/* After the first cards are on the screen the rest is made ready a little at a time, so the first search does not wait. */
+function warm(from){
+  const until = Date.now() + 12;
+  let i = from || 0;
+  while (i < S.groups.length && Date.now() < until) ready(S.groups[i++]);
+  if (i < S.groups.length) setTimeout(warm, 4, i);
 }
 
 /* ---------- yes/no and "how much" ---------- */
@@ -476,9 +494,13 @@ function searchGroups(pool){
     for (const x of g.words) if (x.startsWith(w)) return true;
     return false;
   }));
+  // a name written as a lab writes it is read as the cards were: "HBsAg" is also "HBs Ag Quantitative" and the rapid one
+  const asked = /[a-z]/i.test(raw) ? OLMerge.read(raw) : {}, same = b => (b || '').replace(/ ?\brapid\b/, '').trim();
+  const isAsked = g => !!asked.base && (!asked.type || asked.type === g.type) && !g.kind && (g.base === asked.base || same(g.base) === asked.base);
   const hits = [], loose = [];
   for (let i=0;i<pool.length;i++){
-    const g = pool[i];
+    const g = ready(pool[i]);
+    const ok = wanted(g) || isAsked(g);
     let s = 0;
     for (const v of qv){ if (g.abbr.has(v)) { s = (g.nameN.split(' ').length > 6 ? 500 : 1000) + (g.nameN.indexOf(v) >= 0 ? 30 : 0) + g.nLabs; break; } }
     if (!s) for (const [hay, base] of [[g.enSearch, 400], [g.arSearch, 0]]){
@@ -505,9 +527,8 @@ function searchGroups(pool){
       const e = d >= 0.12 ? typoSim(qtoks, g) : 0;
       if (e >= 0.75) s = 50 + 40*e + Math.min(g.nLabs, 10);
       else if (d >= 0.26) s = 55*Math.max(d, e);
-      else if (d >= 0.12) { loose.push({g, score:d}); continue; }
+      else if (d >= 0.12 && !ok) { loose.push({g, score:d}); continue; }
     }
-    const ok = wanted(g);
     if (ok) {
       if (!s) s = 60;
       const flat = x => x.replace(/ /g, '');
@@ -518,6 +539,16 @@ function searchGroups(pool){
     }
     if (s > 0) hits.push({g, score:s, ok});
   }
+  // everyday words ("مخزون الحديد", "Ca++"): the tests they mean come first, then what holds the words themselves
+  const exact = OLMerge.said(raw), to = exact || (hits.some(x => x.ok && !x.g.side) ? null : OLMerge.said(raw, true));
+  const meant = to ? meaning(to, pool) : [];
+  if (meant.length) {
+    const first = new Set(meant);
+    const rest = hits.filter(x => x.ok && !first.has(x.g) && !/[+-]\s*$/.test(raw));
+    hits.length = 0;
+    meant.forEach((g, i) => hits.push({g, score: 1e6 - i, ok: true}));
+    hits.push(...rest);
+  }
   hits.sort((a,b) => (b.score - a.score) ||
       ((a.g.minPrice==null)-(b.g.minPrice==null)) ||
       ((a.g.minPrice||0) - (b.g.minPrice||0)) ||
@@ -526,13 +557,25 @@ function searchGroups(pool){
     loose.sort((a,b) => b.score - a.score);
     return {list: loose.filter(x => !x.g.side).slice(0,6), near: [], others: [], fuzzy:true};
   }
+  const said = meant.length ? {n: meant.length, many: new Set(meant.map(g => g.base)).size > 1, name: meant[0].name} : null;
   const own = hits.filter(x => !x.g.side);
   let list = own.filter(x => x.ok), near = own.filter(x => !x.ok), others = hits.filter(x => x.g.side && x.ok);
   if (list.length || others.length) {
     if (!list.length) { list = others; others = []; }
-    return {list, near: near.slice(0, 30), others, fuzzy:false};
+    return {list, near: near.slice(0, 30), others, said, fuzzy:false};
   }
   return {list: near.slice(0, 12), near: [], others: [], fuzzy:true};
+}
+
+/* The cards of the tests an everyday word means, in the order of the list; one test's cards by how many labs do it. */
+function meaning(to, pool){
+  const out = [];
+  to.forEach(t => {
+    const ws = t.endsWith('*') ? t.slice(0, -1).split(' ') : null;
+    const hit = g => !g.kind && g.base && !out.includes(g) && (ws ? ws.every(w => (' ' + g.base + ' ').includes(' ' + w + ' ')) : g.base === t);
+    out.push(...pool.filter(hit).sort((a, b) => (b.nPriced - a.nPriced) || (b.nLabs - a.nLabs)));
+  });
+  return out;
 }
 
 /* typo similarity: each query word vs the closest word of the test's names (edit distance with swaps) */
@@ -942,7 +985,7 @@ function render(){
 
   document.body.classList.toggle('searching', !!S.q.trim());
   const pool = poolForView();
-  const {list, near, others, fuzzy} = searchGroups(pool);
+  const {list, near, others, said, fuzzy} = searchGroups(pool);
   const sorted = S.sort ? sortList(list) : list;
   S.lastList = sorted;
   const total = sorted.length;
@@ -953,6 +996,7 @@ function render(){
   let note = (fuzzy && total) ? 'مفيش تحليل بالاسم ده بالظبط في القوائم. دي أقرب أسماء، راجعها قبل ما تختار:'
     : (total === 0 ? (S.view === 'fav' && !S.fav.size ? 'لسه مفيش تحاليل في المفضلة.' : 'لا نتائج مطابقة.') : '');
   if (!note && OLMerge.NOTES[asked]) note = OLMerge.NOTES[asked];
+  if (!note && said) note = said.many && !/[+-]\s*$/.test(S.q) ? `"${S.q.trim()}" اسم دارج، ودي التحاليل اللي بتتطلب بيه. راجع المطلوب قبل ما تختار.` : `"${S.q.trim()}" يعني ${said.name}.`;
   if (S.view === 'fav' && S.lostFav) note = (note ? note + ' ' : '') + `${S.lostFav} من المفضلة اتغير اسمه في آخر تحديث للأسعار، دوّر عليه واحفظه تاني.`;
   $('status').hidden = !note;
   $('status').textContent = note;

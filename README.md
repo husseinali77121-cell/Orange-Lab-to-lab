@@ -35,6 +35,12 @@ page, the script, the stylesheet and the ciphertext are all that is published.
 - Public prices, old prices and lists two years old or more are marked, and public prices never set the lowest price
   when a lab-to-lab price exists.
 
+## Everyday words
+
+People also ask for "مخزون الحديد", "تجلط", "ايدز" or "Ca++". `SAY` in `merge.js` says which tests each of these words
+means, in the order they are shown; one slipped letter is accepted. The page then says what it understood, so the word is
+never taken for a different test in silence. To add a word, add it to `SAY` **and** to `tests/words.test.js`.
+
 ## Updating the prices
 
 Open `update.html` on the site: open the catalogue with the passphrase, download the readable copy, edit it, choose the
