@@ -305,12 +305,18 @@ function buildGroups(){
     list.slice().sort((a, b) => (!!a.kind - !!b.kind) || (a.apart.length ? 1 : 0) - (b.apart.length ? 1 : 0) || b.rows.length - a.rows.length)
       .forEach((g, i) => { if (i) g.id = 'k:' + key + '|' + g.apart + (g.kind ? '|' + g.kind : ''); });
   });
+  const bySig = new Map();
+  cards.forEach(g => { if (!g.kind) g.names.forEach((c, n) => { const s = read(n).sig; if (s && !bySig.has(s)) bySig.set(s, g); }); });
   S.orange.forEach((e, i) => {
     e.idx = i;
     const info = read(e.name || ''), seen = new Set();
-    (e.keys || []).forEach(k => {
+    // "G6PD (Quantitative)" goes beside the labs' quantitative test wherever that is, never on the qualitative card
+    const typed = info.type && bySig.get(info.sig);
+    if (typed) { seen.add(typed); typed.orange.push(e); }
+    else (e.keys || []).forEach(k => {
       // Orange's urine price never lands on the blood card, even when the catalogue tied it to that key
-      const list = (byKey.get(k) || []).filter(x => OLMerge.sample(x.apart) === OLMerge.sample(info.apart));
+      const other = {qualitative: /\bquantitative\b/, quantitative: /\bqualitative\b/}[info.type] || /\bqu(?:al|ant)itative\b/;
+      const list = (byKey.get(k) || []).filter(x => OLMerge.sample(x.apart) === OLMerge.sample(info.apart) && !other.test(x.apart));
       const g = list.find(x => x.apart === info.apart && !x.kind) || list.find(x => x.id === 'k:' + k) || list[0];
       if (g && !seen.has(g)) { seen.add(g); g.orange.push(e); }
     });
@@ -333,7 +339,7 @@ function buildGroups(){
 
   groups.forEach(g => {
     // the card's name: the plain name most labs use, not one lab's method or "Qualitative"
-    const plain = n => !OLMerge.read(n).tag && !/qualitat|quantitat|\bquant?\b|required|fluid/i.test(n);
+    const plain = n => !OLMerge.read(n).tag && !/\bqualit|\bquant|\bquali?\b|required|fluid/i.test(n);
     let best = '', bc = -1;
     g.names.forEach((c, n) => {
       const v = c + (plain(n) ? 1000 : 0) + (/serum|level|:/i.test(n) ? 0 : 100);
@@ -342,8 +348,10 @@ function buildGroups(){
     // a key that was parted keeps its written title only on its main part
     const t = g.key && g.id === 'k:' + g.key && S.titles && S.titles[g.key];
     if (t && t.n && (plain(t.n) || !plain(best))) best = t.n;
-    const sig = OLMerge.read(best).sig, clear = OLMerge.NAMES[sig];
+    const told = OLMerge.read([...g.names.keys()][0]), clear = OLMerge.NAMES[OLMerge.read(best).sig];
     if (clear) best = clear.n;
+    g.type = told.type; g.base = told.base;
+    if (TYPES[g.type] && !/\bqualit|\bquant|\bquali?\b/i.test(best)) best += g.type === 'quantitative' ? ' (Quantitative)' : ' (Qualitative)';
     g.name = best;
     g.nameN = norm(best);
     g.nameAr = (clear && clear.ar) || (t && t.ar) || '';
@@ -384,9 +392,24 @@ function buildGroups(){
     g.arGrams = [...new Set((g.rows.flatMap(r => r.aliases||[]).filter(a => /[\u0600-\u06FF]/.test(a))))].slice(0,6).map(a => grams(norm(a)));
     g.orange.forEach(e => g.arGrams.push(grams(norm(e.name))));
   });
+  const kin = new Map();
+  groups.forEach(g => { if (g.base && !g.kind) { if (!kin.has(g.base)) kin.set(g.base, []); kin.get(g.base).push(g); } });
+  groups.forEach(g => { g.kin = g.kind ? [] : (kin.get(g.base) || []).filter(x => x.type !== g.type); });
   S.groups = groups;
   S.byId = new Map(groups.flatMap(g => g.ids.map(id => [id, g])));
 }
+
+/* ---------- yes/no and "how much" ---------- */
+const TYPES = {qualitative: 'نوعي', quantitative: 'كمي'};
+const typeName = g => TYPES[g.type] || (g.type ? 'نوعي وكمي' : (TYPES[OLMerge.MEANS[g.base]] || 'النوع مش مكتوب'));
+/* The other kinds of the same test have cards of their own: this line leads to them. */
+function kinLine(g, plainText){
+  if (!g.kin || !g.kin.length) return '';
+  const open = !g.type && !OLMerge.MEANS[g.base] ? 'المعمل ما كتبش نوعي ولا كمي، اسأله. ' : '';
+  const word = x => `${typeName(x)}${x.nLabs ? ` (${labWord(x.nLabs)})` : ''}`;
+  return `<p class="kin">${open}له بطاقة تانية: ${g.kin.map(x => plainText ? word(x) : `<button type="button" data-open="${esc(x.id)}" aria-label="${esc(x.name)}">${word(x)}</button>`).join(' ')}</p>`;
+}
+const labWord = k => k + (k > 2 && k < 11 ? ' معامل' : ' معمل');
 
 /* ---------- chips ---------- */
 function buildChips(){
@@ -759,7 +782,7 @@ function card(g){
     <div class="head">
       <span class="badge color${iconIdx(g)}">${svg(iconName(g), 24, 1.85)}</span>
       <div class="names">
-        <h3 dir="auto" title="${esc(g.name)}">${esc(g.name)}${g.kind ? `<span class="badge kind">${KIND_LABEL[g.kind]}</span>` : ''}${g.lab.length && g.lab.every(l => l.stopped) ? '<span class="badge susp">موقوف</span>' : ''}</h3>
+        <h3 dir="auto" title="${esc(g.name)}">${esc(g.name)}${g.kind ? `<span class="badge kind">${KIND_LABEL[g.kind]}</span>` : ''}${g.type || g.kin.length ? `<span class="badge kind">${typeName(g)}</span>` : ''}${g.lab.length && g.lab.every(l => l.stopped) ? '<span class="badge susp">موقوف</span>' : ''}</h3>
         <p title="${esc(arName)}">${esc(arName) || '&nbsp;'}</p>
       </div>
       <button class="heart${saved ? ' saved' : ''}" data-fav="${esc(g.id)}" aria-pressed="${saved}"
@@ -767,6 +790,7 @@ function card(g){
     </div>
     <div class="own"><span>${p.label}</span><strong>${p.high ? fmt(p.value) + ' - ' : ''}${money(p.high || p.value)}</strong></div>
     ${rows ? `<ul class="labs">${rows}</ul>` : `<p class="nolabs">${labs.length ? 'مفيش سعر منشور. يتم التواصل مع المعمل.' : 'مفيش معمل شريك بيعمله في القوائم.'}</p>`}
+    ${kinLine(g)}
     <div class="bottom">
       <span>${foot || svg('building-complex', 17) + labCountText(g)}</span>
       <button data-open="${esc(g.id)}">الأكواد والعينة ${svg('arrow-left', 18)}</button>
@@ -834,6 +858,7 @@ function detailsHtml(g){
       <h2 dir="auto">${esc(g.name)}</h2>
       ${ar}
       ${g.kind ? `<p class="kindnote">${{stain:'صبغة باثولوجي على عينة نسيج، مش تحليل دم.', vet:'تحليل بيطري، مش للمرضى.', food:'تحليل أغذية أو مياه، مش للمرضى.', contract:'كود خاص بتعاقد أو بحث عند المعمل. راجع المعمل قبل ما تستخدمه.'}[g.kind]}</p>` : ''}
+      ${kinLine(g, true)}
     </div>
     <div class="sheet-hero">
       <div class="sh-main">

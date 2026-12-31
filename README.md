@@ -25,9 +25,12 @@ page, the script, the stylesheet and the ciphertext are all that is published.
 ## Rules of the card
 
 - One test is one card with every laboratory on it, the cheapest first. A price is always shown with the code, sample
-  and time of its own row; a laboratory that lists two forms (titre, quantitative...) gets two lines.
-- Never joined: free and total, IgG and IgM, qualitative and quantitative PCR, rapid and laboratory tests, serum and
+  and time of its own row; a laboratory that lists two forms (titre, another method...) gets two lines.
+- Never joined: free and total, IgG and IgM, qualitative and quantitative, rapid and laboratory tests, serum and
   urine, AM and PM, activity and antigen. When in doubt the tests stay apart.
+- A name that says neither qualitative nor quantitative has its own card, linked to the other two, because the lab
+  did not say which one it sells. Where the plain name has one everyday meaning (HBsAg and HIV Ab are yes/no; HBs Ab,
+  BHCG, ASO, Troponin I, Troponin T, alcohol and semen fructose are quantitative) it joins that kind: `MEANS` in `merge.js`.
 - To join or part a name, add it to `merge.js` **and** to `tests/merge.test.js`.
 - Public prices, old prices and lists two years old or more are marked, and public prices never set the lowest price
   when a lab-to-lab price exists.

@@ -58,3 +58,28 @@ test('rows that are not a patient test are told apart', () => {
   assert.equal(M.kind('SGPT (ALT) NOVARTIS'), 'contract');
   ['ASMA', 'Spinal Muscular Atropy (SMA)', 'CBC', 'IgE for milk allergy', 'Fatty acids in food allergy IgE', 'ESR 1st hr', 'Urine Culture (VITEK II)', 'T.B Film (1st Sample)', 'CA 100'].forEach(n => { if (n !== 'CA 100') assert.equal(M.kind(n), '', n); });
 });
+
+test('yes/no, "how much" and a name that says neither are three tests', () => {
+  for (const [name, ql, qt] of [['G6PD', 'G6PD Qualitative', 'G6PD (Quantitative)'], ['CRP', 'CRP (Qualitative)', 'CRP (Quantitative)'],
+    ['Calprotectin in stool', 'Fecal calprotectin (Qualitative)', 'Calprotectin in stool (Quant)'], ['RF', 'RF (Qualit)', 'RF (Quantit)'],
+    ['H.Pylori-Ag', 'Helicobacter Pylori Antigen In Stool (Qualitative)', 'H.pylori Ag in Stool (Quanti)'], ['Tramadol', 'Tramadol qualitative', 'Tramadol (Quantitative)'],
+    ['Anti Scl 70', 'Anti -SCL- 70 (Qualitative)', 'Anti -SCL- 70 (Quantitative)'], ['PCR CMV', 'CMV by PCR (Qualit)', 'CMV PCR Quantitative']]) {
+    apart(name, ql); apart(name, qt); apart(ql, qt);
+    assert.equal(M.read(ql).type, 'qualitative', ql); assert.equal(M.read(qt).type, 'quantitative', qt);
+    assert.equal(M.read(name).base, M.read(ql).base); assert.equal(M.read(name).base, M.read(qt).base);
+  }
+  apart('HBV DNA Qualitative & Quantitative', 'HBV DNA PCR Quant (Real Time)');
+  same('CRP (Quantitative)', 'CRP TITRE', 'CRP C-reactive protein (quantitative)');
+  same('RF (Quantitative)', 'Rheumatoid Factor Titre', 'RF Nephlometric');
+  same('HIV-RNA by PCR (Quantative)', 'HIV - RNA Quantitative By Taqman Probe');
+});
+
+test('a plain name with one everyday meaning stays with that kind', () => {
+  same('HBs Ag', 'HBsAg (Qualitative)', 'HBs Ag (Eliza)'); apart('HBs Ag', 'HBs Ag Quantitative');
+  same('HIV Ab', 'HIV Antibody (AIDS Test) qualitative (titre)');
+  same('Troponin I', 'Troponin I (Quantitative)', 'Troponin-I (quantitative)'); apart('Troponin I', 'Troponin I ( Qualitative)');
+  same('HBs Ab', 'HBs Ab (quantitative)', 'HBs Ab (Quanti)');
+  same('ASOT', 'ASO (Quantitative)', 'ASOT (Titre)'); apart('ASOT', 'ASOT (Qualitative)');
+  same('B-HCG', 'BHCG (Quantitative)', 'Beta HCG Quantitative');
+  same('ASMA', 'ASMA with titre');
+});

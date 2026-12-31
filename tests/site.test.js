@@ -146,3 +146,32 @@ test('no readable catalogue is in the repository', () => {
   assert.deepEqual(Object.keys(env).filter(k => !['v', 'alg', 'kdf', 'compression', 'iterations', 'salt', 'iv', 'data', 'built'].includes(k)), []);
   assert.ok(env.iterations >= 310000);
 });
+
+test('a cheap yes/no test never sets the price of the quantitative one', async () => {
+  const k = {key: 'g6pd'}, h = {key: 'hbs ag'};
+  const p = await open([row('ألفا', 'G6PD', 111, k), row('بيتا', 'G6PD Qualitative', 60, k), row('بيتا', 'G6PD Quantitative', 290, k), row('جاما', 'G6PD (Quantitative)', 310, k),
+    row('ألفا', 'HBs Ag', 70, h), row('بيتا', 'HBsAg (Qualitative)', 80, {key: 'hbsag'}), row('جاما', 'HBs Ag Quantitative', 660, h)],
+  {orange: [{name: 'G6PD (Qualitative)', price: 400, keys: ['g6pd'], category: ''}]});
+  const G = n => p.app.S.groups.find(g => g.names.has(n));
+  assert.equal(p.app.S.groups.length, 5);
+  const qt = G('G6PD Quantitative'), ql = G('G6PD Qualitative'), plain = G('G6PD');
+  assert.deepEqual([qt.minPrice, qt.nLabs, ql.minPrice, plain.minPrice], [290, 2, 60, 111]);
+  assert.equal(p.app.suggestPrice(qt).base, 290);
+  assert.deepEqual([ql.orange.length, qt.orange.length, plain.orange.length], [1, 0, 0]);
+  assert.match(qt.name, /Quant/); assert.match(ql.name, /Qual/);
+  assert.deepEqual([G('HBs Ag').nLabs, G('HBs Ag').minPrice, G('HBs Ag Quantitative').minPrice], [2, 70, 660]);
+  // the card says which kind it is, and leads to the others
+  p.search('g6pd');
+  const c = p.cards().find(x => x.dataset.gid === plain.id), said = p.text(c);
+  assert.match(said, /النوع مش مكتوب/); assert.match(said, /ما كتبش نوعي ولا كمي/);
+  assert.deepEqual([...c.querySelectorAll('.kin button')].map(b => p.w.app.S.byId.get(b.dataset.open)).sort((a, b) => a.minPrice - b.minPrice), [ql, qt]);
+  c.querySelector('.kin button').click();
+  assert.ok([ql, qt].includes(p.app.S.open));
+  assert.match(p.details('G6PD').text, /له بطاقة تانية/);
+});
+
+test('a test that comes in one kind only has no note about kinds', async () => {
+  const p = await open([row('ألفا', 'Uric acid', 30), row('بيتا', 'Uric acid', 35)]);
+  assert.equal(p.search('uric acid').length, 1);
+  assert.equal(p.w.document.querySelector('.kin'), null);
+});
